@@ -48,7 +48,7 @@ import static io.moderne.devcenter.internal.Newlines.countNewlines;
  * after the next newline, which only matters for how the text ends.
  */
 final class RubyLineCounter extends RubyVisitor<Counter> {
-    private final Deque<Rb.Heredoc> openHeredocs = new ArrayDeque<>();
+    private Deque<Rb.Heredoc> openHeredocs = new ArrayDeque<>();
     private boolean endsWithNewline;
 
     static long count(Rb.CompilationUnit cu) {
@@ -162,8 +162,8 @@ final class RubyLineCounter extends RubyVisitor<Counter> {
         printSpace(heredoc.getPrefix(), c);
         visitMarkers(heredoc.getMarkers(), c);
         c.sawText = true;
-        String body = body(heredoc);
-        c.newlines += countNewlines(body) + (endsWithBlankLine(body) ? 0 : 1) + countNewlines(heredoc.getDelimiter());
+        // A parsed body ends in a newline, so the printer adds none before the terminator
+        visitBody(heredoc.getValue(), c);
         c.newlines += newlines(heredoc.getEnd());
         openHeredocs.add(heredoc);
         return heredoc;
@@ -404,7 +404,7 @@ final class RubyLineCounter extends RubyVisitor<Counter> {
         if (spaceNewlines > flushed) {
             return spaceEndsWithNewline;
         }
-        return spaceEndsWithNewline && heredocEndsWithNewline(last);
+        return spaceEndsWithNewline && endsWithNewline(last.getEnd());
     }
 
     // A heredoc no space flushed prints after the end of file, each after a newline of its own
@@ -416,43 +416,17 @@ final class RubyLineCounter extends RubyVisitor<Counter> {
             int n = newlines(end);
             tail = n > 0 && !openHeredocs.isEmpty() ?
                     flush(n, endsWithNewline(end)) :
-                    heredocEndsWithNewline(heredoc);
+                    endsWithNewline(end);
         }
         return tail;
     }
 
-    private static boolean heredocEndsWithNewline(Rb.Heredoc heredoc) {
-        Space end = heredoc.getEnd();
-        if (!end.getWhitespace().isEmpty() || !end.getComments().isEmpty()) {
-            return endsWithNewline(end);
-        }
-        if (!heredoc.getDelimiter().isEmpty()) {
-            return false;
-        }
-        String body = body(heredoc);
-        return !endsWithBlankLine(body) || body.endsWith("\n");
-    }
-
-    private static String body(Rb.Heredoc heredoc) {
-        J.Literal value = heredoc.getValue();
-        String body = value.getValueSource();
-        if (body == null) {
-            body = value.getValue() == null ? "" : value.getValue().toString();
-        }
-        return body;
-    }
-
-    // The printer adds a newline before the terminator unless the body already ends in a blank line
-    private static boolean endsWithBlankLine(String body) {
-        for (int i = body.length() - 1; i >= 0; i--) {
-            char ch = body.charAt(i);
-            if (ch == '\n') {
-                return true;
-            } else if (ch != ' ' && ch != '\t' && ch != '\r') {
-                return false;
-            }
-        }
-        return true;
+    // The body prints after the next newline, once the heredocs waiting for it have been flushed
+    private void visitBody(Expression value, Counter c) {
+        Deque<Rb.Heredoc> waiting = openHeredocs;
+        openHeredocs = new ArrayDeque<>();
+        visit(value, c);
+        openHeredocs = waiting;
     }
 
     private static int newlines(Space space) {
