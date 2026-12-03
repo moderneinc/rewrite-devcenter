@@ -136,6 +136,38 @@ class DeprecationCardTest implements RewriteTest {
     }
 
     @Test
+    void declarationsAreNotSearchedOnceAFileUsesDeprecatedApi() {
+        rewriteRun(
+          spec -> assertMeasure("Uses deprecated API", 0, spec),
+          //language=java
+          java(
+            """
+              class A {
+                  @Deprecated
+                  void old() {
+                  }
+
+                  void stop(Thread thread) {
+                      thread.stop();
+                  }
+              }
+              """,
+            """
+              class A {
+                  @Deprecated
+                  void old() {
+                  }
+
+                  void stop(Thread thread) {
+                      /*~~>*/thread.stop();
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
     void useInOneFileOutranksDeclarationInAnother() {
         rewriteRun(
           spec -> assertMeasure("Uses deprecated API", 0, spec),

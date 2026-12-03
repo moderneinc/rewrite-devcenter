@@ -63,13 +63,14 @@ public class DeprecationCard extends UpgradeMigrationCard {
                 for (Recipe findUses : FIND_DEPRECATED_USES) {
                     marked = findUses.getVisitor().visit(marked, ctx);
                 }
-                boolean uses = marked != tree;
-                Tree usesMarked = marked;
-                marked = FIND_DEPRECATED_DECLARATIONS.getVisitor().visit(marked, ctx);
-                boolean declares = marked != usesMarked;
+                if (marked != tree) {
+                    upgradesAndMigrations.insertRow(ctx, DeprecationCard.this, Measure.UsesDeprecated, null);
+                    return marked;
+                }
 
-                Measure measure = uses ? Measure.UsesDeprecated : declares ? Measure.DefinesDeprecated : Measure.Completed;
-                upgradesAndMigrations.insertRow(ctx, DeprecationCard.this, measure, null);
+                marked = FIND_DEPRECATED_DECLARATIONS.getVisitor().visit(tree, ctx);
+                upgradesAndMigrations.insertRow(ctx, DeprecationCard.this,
+                        marked != tree ? Measure.DefinesDeprecated : Measure.Completed, null);
                 return marked;
             }
         };
