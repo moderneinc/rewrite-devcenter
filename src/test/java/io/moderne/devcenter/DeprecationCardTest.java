@@ -32,7 +32,7 @@ class DeprecationCardTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipeFromResources("io.moderne.devcenter.DeprecationCard");
+        spec.recipe(new DeprecationCard());
     }
 
     @Test
