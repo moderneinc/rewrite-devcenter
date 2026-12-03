@@ -105,7 +105,8 @@ description: >-
 recipeList:
   - org.openrewrite.java.search.FindDeprecatedUses:
       ignoreDeprecatedScopes: true
-  - io.moderne.devcenter.FindDeprecatedDeclarations
+  - org.openrewrite.java.search.FindAnnotations:
+      annotationPattern: '@*..Deprecated'
   - io.moderne.devcenter.ReportAsMeasures:
       cardName: Deprecations
       measures:
@@ -113,13 +114,3 @@ recipeList:
         - Defines deprecated API
         - No deprecations
       filePattern: '**/*.java;**/*.kt;**/*.groovy'
----
-type: specs.openrewrite.org/v1beta/recipe
-name: io.moderne.devcenter.FindDeprecatedDeclarations
-displayName: Find deprecated declarations
-description: Find classes, methods, and fields annotated with Java's or Kotlin's `@Deprecated`.
-recipeList:
-  - org.openrewrite.java.search.FindAnnotations:
-      annotationPattern: '@java.lang.Deprecated'
-  - org.openrewrite.java.search.FindAnnotations:
-      annotationPattern: '@kotlin.Deprecated'
