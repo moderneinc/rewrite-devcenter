@@ -59,6 +59,10 @@ public class DeprecationCard extends UpgradeMigrationCard {
             @Override
             public @Nullable Tree preVisit(Tree tree, ExecutionContext ctx) {
                 stopAfterPreVisit();
+                if (ctx.getCycle() > 1) {
+                    // The first cycle's markers make the searches change nothing, which would read as nothing found
+                    return tree;
+                }
                 Tree marked = tree;
                 for (Recipe findUses : FIND_DEPRECATED_USES) {
                     marked = findUses.getVisitor().visit(marked, ctx);
