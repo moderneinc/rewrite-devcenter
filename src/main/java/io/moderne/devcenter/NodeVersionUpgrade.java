@@ -43,7 +43,7 @@ public class NodeVersionUpgrade extends UpgradeMigrationCard {
 
     @Option(displayName = "Upgrade recipe",
         description = "The recipe to use to upgrade.",
-        example = "org.openrewrite.node.migrate.upgrade-node-22",
+        example = "io.moderne.javascript.migrate.node.UpgradeToNode22",
         required = false)
     @Nullable
     String upgradeRecipe;
