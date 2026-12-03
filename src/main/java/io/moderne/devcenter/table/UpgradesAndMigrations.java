@@ -19,6 +19,7 @@ import io.moderne.devcenter.DevCenterMeasure;
 import io.moderne.devcenter.UpgradeMigrationCard;
 import lombok.Value;
 import org.intellij.lang.annotations.Language;
+import org.jspecify.annotations.Nullable;
 import org.openrewrite.Column;
 import org.openrewrite.DataTable;
 import org.openrewrite.ExecutionContext;
@@ -60,7 +61,7 @@ public class UpgradesAndMigrations extends DataTable<UpgradesAndMigrations.Row> 
     public <E extends DevCenterMeasure> void insertRow(ExecutionContext ctx,
                                                        UpgradeMigrationCard recipe,
                                                        E measure,
-                                                       String currentMinimumVersion) {
+                                                       @Nullable String currentMinimumVersion) {
         insertRow(ctx, new UpgradesAndMigrations.Row(
                 recipe.getInstanceName(),
                 recipe.ordinal(measure),
@@ -149,6 +150,7 @@ public class UpgradesAndMigrations extends DataTable<UpgradesAndMigrations.Row> 
 
         @Column(displayName = "Minimum version",
                 description = "The minimum matching version that is currently in use.")
+        @Nullable
         String currentMinimumVersion;
     }
 }

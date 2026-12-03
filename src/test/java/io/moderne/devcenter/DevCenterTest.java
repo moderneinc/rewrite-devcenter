@@ -154,6 +154,17 @@ class DevCenterTest implements RewriteTest {
     }
 
     @Test
+    void classCohesionDevCenterIsValid() throws Exception {
+        Recipe recipe = environment.activateRecipes("io.moderne.devcenter.ClassCohesionDevCenter");
+        var devCenter = new DevCenter(recipe);
+        devCenter.validate();
+        assertThat(devCenter.getUpgradesAndMigrations())
+          .extracting(card -> card.getName())
+          .contains("Deprecations")
+          .allSatisfy(name -> assertThat(recipe.getDescription()).contains("**" + name + "**"));
+    }
+
+    @Test
     void validateStandAloneDevCenterRecipe() throws Exception {
         var devCenter = new DevCenter(starterSecurity);
         devCenter.validate();
