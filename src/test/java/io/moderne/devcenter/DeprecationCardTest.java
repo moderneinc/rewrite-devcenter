@@ -22,8 +22,10 @@ import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.openrewrite.groovy.Assertions.groovy;
 import static org.openrewrite.java.Assertions.java;
 import static org.openrewrite.kotlin.Assertions.kotlin;
+import static org.openrewrite.scala.Assertions.scala;
 import static org.openrewrite.test.SourceSpecs.text;
 
 class DeprecationCardTest implements RewriteTest {
@@ -566,6 +568,41 @@ class DeprecationCardTest implements RewriteTest {
 
                   fun current() {
                   }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void groovyCallsDeprecatedMethod() {
+        rewriteRun(
+          spec -> assertMeasure(DeprecationCard.Measure.UsesDeprecated, spec),
+          //language=groovy
+          groovy(
+            """
+              class A {
+                  void stop(Thread thread) {
+                      thread.stop()
+                  }
+              }
+              """
+          )
+        );
+    }
+
+    @Test
+    void scalaIsNotGraded() {
+        rewriteRun(
+          spec -> spec.afterRecipe(run ->
+            assertThat(run.getDataTableRows(UpgradesAndMigrations.class, UpgradesAndMigrations.GROUP)).isEmpty()),
+          //language=scala
+          scala(
+            """
+              class A {
+                def stop(thread: Thread): Unit = {
+                  thread.stop()
+                }
               }
               """
           )

@@ -20,13 +20,11 @@ import lombok.RequiredArgsConstructor;
 import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.*;
-import org.openrewrite.csharp.tree.Cs;
-import org.openrewrite.golang.tree.Go;
+import org.openrewrite.groovy.tree.G;
 import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.service.AnnotationService;
 import org.openrewrite.java.tree.*;
-import org.openrewrite.javascript.tree.JS;
-import org.openrewrite.python.tree.Py;
+import org.openrewrite.kotlin.tree.K;
 
 import java.util.Arrays;
 import java.util.List;
@@ -50,9 +48,10 @@ public class DeprecationCard extends UpgradeMigrationCard {
         return new TreeVisitor<Tree, ExecutionContext>() {
             @Override
             public boolean isAcceptable(SourceFile sourceFile, ExecutionContext ctx) {
-                return sourceFile instanceof JavaSourceFile &&
-                       !(sourceFile instanceof JS.CompilationUnit || sourceFile instanceof Py.CompilationUnit ||
-                         sourceFile instanceof Cs.CompilationUnit || sourceFile instanceof Go.CompilationUnit);
+                // Not Scala, whose method types lack annotations, so uses of deprecated API would go unnoticed
+                return sourceFile instanceof J.CompilationUnit ||
+                       sourceFile instanceof K.CompilationUnit ||
+                       sourceFile instanceof G.CompilationUnit;
             }
 
             @Override
