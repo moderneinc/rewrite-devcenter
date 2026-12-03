@@ -17,6 +17,8 @@ package io.moderne.devcenter.internal;
 
 import io.moderne.devcenter.internal.Newlines.Counter;
 import org.jspecify.annotations.Nullable;
+import org.openrewrite.Cursor;
+import org.openrewrite.PrintOutputCapture;
 import org.openrewrite.java.marker.Semicolon;
 import org.openrewrite.java.marker.TrailingComma;
 import org.openrewrite.java.tree.Comment;
@@ -32,6 +34,7 @@ import org.openrewrite.java.tree.TextComment;
 import org.openrewrite.java.tree.TypeTree;
 import org.openrewrite.marker.Marker;
 import org.openrewrite.ruby.RubyVisitor;
+import org.openrewrite.ruby.internal.RubyPrinter;
 import org.openrewrite.ruby.tree.Rb;
 import org.openrewrite.ruby.tree.RubyContainer;
 import org.openrewrite.ruby.tree.RubyTextComment;
@@ -434,12 +437,19 @@ final class RubyLineCounter extends RubyVisitor<Counter> {
     }
 
     private static String body(Rb.Heredoc heredoc) {
-        J.Literal value = heredoc.getValue();
-        String body = value.getValueSource();
-        if (body == null) {
-            body = value.getValue() == null ? "" : value.getValue().toString();
+        Expression value = heredoc.getValue();
+        if (value instanceof J.Literal) {
+            J.Literal literal = (J.Literal) value;
+            String body = literal.getValueSource();
+            if (body == null) {
+                body = literal.getValue() == null ? "" : literal.getValue().toString();
+            }
+            return body;
         }
-        return body;
+        // An interpolated body prints through its parts, so let the printer render it
+        PrintOutputCapture<Integer> out = new PrintOutputCapture<>(0);
+        new RubyPrinter<Integer>().visit(value, out, new Cursor(new Cursor(null, Cursor.ROOT_VALUE), heredoc));
+        return out.getOut();
     }
 
     // The printer adds a newline before the terminator unless the body already ends in a blank line
