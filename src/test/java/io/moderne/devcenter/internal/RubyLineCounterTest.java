@@ -41,7 +41,13 @@ class RubyLineCounterTest {
           "raise <<~MSG if broken?\n  #{name} is broken\n  and #{other}\nMSG\n",
           "text = <<'RAW'\nno #{interpolation}\nRAW\n",
           "def help\n  <<~TXT\n    usage: tool [options]\n\n    options:\n      -h  help\n  TXT\nend\n",
-          "a = [<<~ONE, <<~TWO].join # joined\n  one\nONE\n  two\nTWO\n"
+          "a = [<<~ONE, <<~TWO].join # joined\n  one\nONE\n  two\nTWO\n",
+          "foo(<<~A, <<~B)\n  a #{x}\nA\n  b #{\n    y\n  }\nB\ny = 1\n",
+          "x = <<~EOS\n  #{items.map do |i|\n    i.name\n  end.join}\nEOS\n",
+          "x = <<~OUT\n  before #{<<~IN} after\n    inner #{z}\n  IN\n  last\nOUT\n",
+          "x = <<~EOS\n  only #{y}\nEOS",
+          "x = <<-EOS\n  #{a}#{b}\n  EOS\nputs x",
+          "cmd = <<~`SH`\n  echo #{name}\nSH\n"
         );
     }
 
