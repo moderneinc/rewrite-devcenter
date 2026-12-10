@@ -109,6 +109,19 @@ class XmlLineCounterTest {
               <%! int b; %>
             </body>
             </html>
+            """,
+          """
+            <html>
+            <body>
+              <ul>
+                <li>one
+                <li>two
+                  lines
+              </ul>
+              <input disabled
+                type=text>
+            </body>
+            </html>
             """
         );
     }

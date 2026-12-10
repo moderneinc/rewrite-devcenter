@@ -19,6 +19,7 @@ import org.openrewrite.Cursor;
 import org.openrewrite.PrintOutputCapture;
 import org.openrewrite.SourceFile;
 import org.openrewrite.Tree;
+import org.openrewrite.ParseExceptionResult;
 import org.openrewrite.marker.Marker;
 import org.openrewrite.tree.ParseError;
 
@@ -80,7 +81,8 @@ final class LineCountAssertions {
 
     /**
      * Each fixture must parse to {@code type}; its variants and random mutations may also parse to a
-     * {@link ParseError}, whose count is compared too.
+     * {@link ParseError} or another source file marked with a {@link ParseExceptionResult}, such as the plain text
+     * an HTML parser falls back to, whose count is compared too.
      *
      * @return the number of comparisons made
      */
@@ -115,8 +117,8 @@ final class LineCountAssertions {
         if (type.isInstance(sourceFile)) {
             actual = counter.applyAsLong(type.cast(sourceFile));
         } else {
-            assertThat(sourceFile).as("parsed %s", escape(source)).isInstanceOf(ParseError.class);
-            actual = Newlines.lineCount(((ParseError) sourceFile).getText());
+            assertThat(sourceFile.getMarkers().findFirst(ParseExceptionResult.class)).as("parsed %s", escape(source)).isPresent();
+            actual = LineCounters.count(sourceFile);
         }
         assertThat(actual).as("%s from %s", sourceFile.getClass().getSimpleName(), escape(source))
           .isEqualTo(printedLines(printed));
