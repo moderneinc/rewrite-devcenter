@@ -175,6 +175,26 @@ class ScalaLineCounterTest {
         }
         """,
       """
+        object Types {
+          opaque type Id <: AnyRef = String
+          type T >: Null <: AnyRef
+          type Inner
+          type Lambda = [X] =>>
+            List[X]
+          type Elem[X] = X match {
+            case String => Char
+            case Array[t] => t
+          }
+          type Head[X] = X match
+            case h *: _ => h
+          type Pair[
+            A,
+            B,
+          ] =
+            (A, B)
+        }
+        """,
+      """
         object Trailing {
           val xs = List(
             1,

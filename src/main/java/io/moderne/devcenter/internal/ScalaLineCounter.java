@@ -83,8 +83,6 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
             text = ((J.Unknown) tree).getSource().getText();
         } else if (tree instanceof S.PatternDefinition) {
             text = ((S.PatternDefinition) tree).getText();
-        } else if (tree instanceof S.TypeAlias) {
-            text = ((S.TypeAlias) tree).getText();
         } else if (tree instanceof S.XmlLiteral) {
             text = ((S.XmlLiteral) tree).getSource();
         }
@@ -869,12 +867,6 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
         space(lambda.getArrow(), c);
         visit(lambda.getBody(), c);
         return lambda;
-    }
-
-    @Override
-    public J visitTypeAlias(S.TypeAlias typeAlias, Counter c) {
-        Newlines.addText(c, typeAlias.getText());
-        return super.visitTypeAlias(typeAlias, c);
     }
 
     @Override
