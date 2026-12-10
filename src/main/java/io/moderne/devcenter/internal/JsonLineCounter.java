@@ -19,6 +19,7 @@ import org.jspecify.annotations.Nullable;
 import org.openrewrite.json.tree.Comment;
 import org.openrewrite.json.tree.Json;
 import org.openrewrite.json.tree.JsonRightPadded;
+import org.openrewrite.json.tree.JsonValue;
 import org.openrewrite.json.tree.Space;
 
 import java.util.List;
@@ -62,6 +63,11 @@ final class JsonLineCounter extends PrintOrderLineCounter {
             syntax();
             elements(((Json.Array) json).getPadding().getValues());
             syntax();
+        } else if (json instanceof Json.Lines) {
+            for (JsonRightPadded<JsonValue> record : ((Json.Lines) json).getPadding().getRecords()) {
+                node(record.getElement());
+                space(record.getAfter());
+            }
         } else if (json instanceof Json.Identifier) {
             text(((Json.Identifier) json).getName());
         }

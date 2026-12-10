@@ -70,6 +70,14 @@ class JsonLineCounterTest {
           "42\n",
           "[]",
           "{\"a\":1}/* end\n*/",
+          """
+            {"id": 1, "tags": ["a", "b"]}
+            // between records
+            {"id": 2}
+
+            /* block
+               comment */ {"id": 3}
+            "last\"""",
           nested(40)
         );
     }
