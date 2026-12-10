@@ -16,6 +16,7 @@
 package io.moderne.devcenter.internal;
 
 import org.jspecify.annotations.Nullable;
+import org.openrewrite.xml.marker.HtmlImpliedClose;
 import org.openrewrite.xml.marker.HtmlVoidElement;
 import org.openrewrite.xml.tree.Xml;
 
@@ -63,7 +64,6 @@ final class XmlLineCounter extends PrintOrderLineCounter {
             syntax();
         }
         nodes(prolog.getMisc());
-        nodes(prolog.getJspDirectives());
     }
 
     private void nodes(@Nullable List<? extends Xml> nodes) {
@@ -128,11 +128,15 @@ final class XmlLineCounter extends PrintOrderLineCounter {
         attributes(tag.getAttributes());
         text(tag.getBeforeTagDelimiterPrefix());
         Xml.Tag.Closing closing = tag.getClosing();
-        if (closing != null && !tag.getMarkers().findFirst(HtmlVoidElement.class).isPresent()) {
-            nodes(tag.getContent());
-            text(closing.getPrefix());
-            text(closing.getName());
-            text(closing.getBeforeTagDelimiterPrefix());
+        if (!tag.getMarkers().findFirst(HtmlVoidElement.class).isPresent()) {
+            if (closing != null || tag.getMarkers().findFirst(HtmlImpliedClose.class).isPresent()) {
+                nodes(tag.getContent());
+            }
+            if (closing != null) {
+                text(closing.getPrefix());
+                text(closing.getName());
+                text(closing.getBeforeTagDelimiterPrefix());
+            }
         }
         syntax();
     }
