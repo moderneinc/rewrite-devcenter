@@ -20,7 +20,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Value;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.*;
-import org.openrewrite.maven.tree.MavenResolutionResult;
+import org.openrewrite.maven.MavenExecutionContextView;
 import org.openrewrite.maven.tree.Parent;
 
 import java.util.Arrays;
@@ -77,7 +77,7 @@ public class ParentPomUpgrade extends UpgradeMigrationCard {
                 if (!(tree instanceof SourceFile)) {
                     return tree;
                 }
-                ((SourceFile) tree).getMarkers().findFirst(MavenResolutionResult.class).ifPresent(mrr -> {
+                MavenExecutionContextView.view(ctx).getResolutionResult((SourceFile) tree).ifPresent(mrr -> {
                     Parent parent = mrr.getPom().getRequested().getParent();
                     if (parent != null &&
                         matchesGlob(parent.getGroupId(), groupIdPattern) &&

@@ -79,7 +79,7 @@ public class ScalaVersionUpgrade extends UpgradeMigrationCard {
     }
 
     private boolean emitMeasures(ExecutionContext ctx, SourceFile source, String groupId, String artifactId) {
-        List<String> versions = ResolvedDependencyVersions.findVersions(source, groupId, artifactId);
+        List<String> versions = ResolvedDependencyVersions.findVersions(source, groupId, artifactId, ctx);
         for (String version : versions) {
             int actualMajor = parseMajorVersion(version);
             Measure measure = Measure.Completed;

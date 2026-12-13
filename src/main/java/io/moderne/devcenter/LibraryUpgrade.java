@@ -75,7 +75,7 @@ public class LibraryUpgrade extends UpgradeMigrationCard {
                 if (!(tree instanceof SourceFile)) {
                     return tree;
                 }
-                List<String> versions = ResolvedDependencyVersions.findVersions((SourceFile) tree, groupIdPattern, artifactIdPattern);
+                List<String> versions = ResolvedDependencyVersions.findVersions((SourceFile) tree, groupIdPattern, artifactIdPattern, ctx);
                 if (!versions.isEmpty()) {
                     SemverRowBuilder rowBuilder = new SemverRowBuilder(cardName, version);
                     for (String found : versions) {

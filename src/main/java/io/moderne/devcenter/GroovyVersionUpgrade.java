@@ -75,7 +75,7 @@ public class GroovyVersionUpgrade extends UpgradeMigrationCard {
     }
 
     private void findGroovyDependency(ExecutionContext ctx, SourceFile source, String groupId, String artifactId) {
-        for (String version : ResolvedDependencyVersions.findVersions(source, groupId, artifactId)) {
+        for (String version : ResolvedDependencyVersions.findVersions(source, groupId, artifactId, ctx)) {
             int actualMajor = parseMajorVersion(version);
             Measure measure = Measure.Completed;
             if (actualMajor < majorVersion) {

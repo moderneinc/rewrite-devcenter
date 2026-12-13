@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 import org.openrewrite.*;
 import org.openrewrite.gradle.IsBuildGradle;
 import org.openrewrite.gradle.marker.GradleProject;
-import org.openrewrite.maven.tree.MavenResolutionResult;
+import org.openrewrite.maven.MavenExecutionContextView;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -63,11 +63,11 @@ public class KotlinVersionUpgrade extends UpgradeMigrationCard {
             @Override
             public Tree preVisit(Tree tree, ExecutionContext ctx) {
                 stopAfterPreVisit();
-                if (!(tree instanceof SourceFile) || !compilesKotlin((SourceFile) tree)) {
+                if (!(tree instanceof SourceFile) || !compilesKotlin((SourceFile) tree, ctx)) {
                     return tree;
                 }
                 int[] target = parseVersion(version);
-                for (String found : ResolvedDependencyVersions.findVersions((SourceFile) tree, "org.jetbrains.kotlin", "kotlin-stdlib")) {
+                for (String found : ResolvedDependencyVersions.findVersions((SourceFile) tree, "org.jetbrains.kotlin", "kotlin-stdlib", ctx)) {
                     int[] actual = parseVersion(found);
                     Measure measure = Measure.Completed;
                     if (compareMajorMinor(actual, target) < 0) {
@@ -95,12 +95,12 @@ public class KotlinVersionUpgrade extends UpgradeMigrationCard {
      * Java projects resolve {@code kotlin-stdlib} too, through libraries like OkHttp 4, so only a build that
      * compiles Kotlin of its own reports the version it is on.
      */
-    private static boolean compilesKotlin(SourceFile sourceFile) {
+    private static boolean compilesKotlin(SourceFile sourceFile, ExecutionContext ctx) {
         return sourceFile.getMarkers().findFirst(GradleProject.class)
                        .filter(gp -> gp.getPlugins().stream()
                                .anyMatch(p -> p.getFullyQualifiedClassName().startsWith("org.jetbrains.kotlin.gradle.plugin.")))
                        .isPresent() ||
-               sourceFile.getMarkers().findFirst(MavenResolutionResult.class)
+               MavenExecutionContextView.view(ctx).getResolutionResult(sourceFile)
                        .filter(mrr -> mrr.getPom().getPlugins().stream()
                                .anyMatch(p -> "org.jetbrains.kotlin".equals(p.getGroupId()) && "kotlin-maven-plugin".equals(p.getArtifactId())))
                        .isPresent();
