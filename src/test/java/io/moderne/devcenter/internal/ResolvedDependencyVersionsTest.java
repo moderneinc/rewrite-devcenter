@@ -16,15 +16,21 @@
 package io.moderne.devcenter.internal;
 
 import org.junit.jupiter.api.Test;
+import org.openrewrite.ExecutionContext;
+import org.openrewrite.InMemoryExecutionContext;
 import org.openrewrite.SourceFile;
 import org.openrewrite.gradle.marker.GradleDependencyConfiguration;
 import org.openrewrite.gradle.marker.GradleProject;
 import org.openrewrite.marker.Markers;
+import org.openrewrite.maven.MavenExecutionContextView;
+import org.openrewrite.maven.MavenParser;
+import org.openrewrite.maven.tree.MavenResolutionResult;
 import org.openrewrite.maven.tree.Dependency;
 import org.openrewrite.maven.tree.GroupArtifact;
 import org.openrewrite.maven.tree.GroupArtifactVersion;
 import org.openrewrite.maven.tree.ResolvedDependency;
 import org.openrewrite.maven.tree.ResolvedGroupArtifactVersion;
+import org.openrewrite.maven.tree.Scope;
 import org.openrewrite.text.PlainText;
 
 import java.nio.file.Path;
@@ -43,6 +49,34 @@ class ResolvedDependencyVersionsTest {
       {"com.other", "core"},
       {"*", "*"}
     };
+
+    @Test
+    void readsUpdatedUntouchedChildFromRecipeContext() {
+        ExecutionContext ctx = new InMemoryExecutionContext();
+        SourceFile child = MavenParser.builder().build().parse(ctx,
+          "<project><modelVersion>4.0.0</modelVersion><groupId>org.example</groupId>" +
+          "<artifactId>child</artifactId><version>1.0</version></project>")
+          .findFirst().orElseThrow();
+        MavenResolutionResult parsed = child.getMarkers().findFirst(MavenResolutionResult.class).orElseThrow();
+        MavenResolutionResult before = parsed.withDependencies(Map.of(Scope.Compile,
+          List.of(dependency("org.example", "library", "1.0", emptyList()))));
+        child = child.withMarkers(child.getMarkers().setByType(before));
+        String unchangedXml = child.printAll();
+        MavenResolutionResult after = before.withDependencies(Map.of(Scope.Compile,
+          List.of(dependency("org.example", "library", "2.0", emptyList()))));
+        MavenResolutionResult parentBefore = parsed.withId(UUID.randomUUID()).withModules(List.of(before));
+        MavenExecutionContextView.view(ctx).updateResolutionResult(parentBefore,
+          parentBefore.withModules(List.of(after)));
+
+        assertThat(ResolvedDependencyVersions.findVersions(child, "org.example", "library", ctx))
+          .containsExactly("2.0");
+        assertThat(ResolvedDependencyVersions.findVersions(child, "org.example", "library"))
+          .containsExactly("1.0");
+        assertThat(ResolvedDependencyVersions.findVersions(child, "org.example", "library", new InMemoryExecutionContext()))
+          .containsExactly("1.0");
+        assertThat(child.getMarkers().findFirst(MavenResolutionResult.class).orElseThrow()).isSameAs(before);
+        assertThat(child.printAll()).isEqualTo(unchangedXml);
+    }
 
     @Test
     void sameVersionsAsWalkingEachRootSeparately() {

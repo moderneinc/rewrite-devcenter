@@ -15,9 +15,12 @@
  */
 package io.moderne.devcenter.internal;
 
+import org.jspecify.annotations.Nullable;
+import org.openrewrite.ExecutionContext;
 import org.openrewrite.SourceFile;
 import org.openrewrite.gradle.marker.GradleDependencyConfiguration;
 import org.openrewrite.gradle.marker.GradleProject;
+import org.openrewrite.maven.MavenExecutionContextView;
 import org.openrewrite.maven.tree.Dependency;
 import org.openrewrite.maven.tree.GroupArtifact;
 import org.openrewrite.maven.tree.MavenResolutionResult;
@@ -37,8 +40,15 @@ public final class ResolvedDependencyVersions {
      * @return the distinct versions of matching dependencies, in the order they are first found.
      */
     public static List<String> findVersions(SourceFile source, String groupIdPattern, String artifactIdPattern) {
+        return findVersions(source, groupIdPattern, artifactIdPattern, null);
+    }
+
+    /** Read the current recipe run's model when a context is available. */
+    public static List<String> findVersions(SourceFile source, String groupIdPattern, String artifactIdPattern,
+                                            @Nullable ExecutionContext ctx) {
         Set<String> versions = new LinkedHashSet<>();
-        source.getMarkers().findFirst(MavenResolutionResult.class).ifPresent(mrr -> {
+        (ctx == null ? source.getMarkers().findFirst(MavenResolutionResult.class) :
+                MavenExecutionContextView.view(ctx).getResolutionResult(source)).ifPresent(mrr -> {
             for (ResolvedDependency d : mrr.findDependencies(groupIdPattern, artifactIdPattern, null)) {
                 versions.add(d.getVersion());
             }
