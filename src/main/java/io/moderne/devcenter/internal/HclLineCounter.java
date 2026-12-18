@@ -17,15 +17,7 @@ package io.moderne.devcenter.internal;
 
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.hcl.HclVisitor;
-import org.openrewrite.hcl.tree.BodyContent;
-import org.openrewrite.hcl.tree.Comment;
-import org.openrewrite.hcl.tree.Expression;
-import org.openrewrite.hcl.tree.Hcl;
-import org.openrewrite.hcl.tree.HclContainer;
-import org.openrewrite.hcl.tree.HclLeftPadded;
-import org.openrewrite.hcl.tree.HclRightPadded;
-import org.openrewrite.hcl.tree.Label;
-import org.openrewrite.hcl.tree.Space;
+import org.openrewrite.hcl.tree.*;
 
 import java.util.List;
 
