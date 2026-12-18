@@ -118,14 +118,14 @@ class ReportAsSecurityIssuesTest implements RewriteTest {
               import java.util.regex.Pattern;
 
               class Test {
-                  private static final Pattern testRe = Pattern.compile("(\\\\?.)*");
+                  private static final Pattern testRe = Pattern.compile("(.|\\\\s)*");
               }
               """,
             """
               import java.util.regex.Pattern;
 
               class Test {
-                  private static final Pattern testRe = Pattern.compile(".*");
+                  private static final Pattern testRe = Pattern.compile("(.|\\\\n|\\\\r)*");
               }
               """
           )
