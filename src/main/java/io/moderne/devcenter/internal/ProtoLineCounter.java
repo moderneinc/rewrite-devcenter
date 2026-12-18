@@ -18,11 +18,7 @@ package io.moderne.devcenter.internal;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.protobuf.ProtoVisitor;
 import org.openrewrite.protobuf.marker.ImplicitProto2Syntax;
-import org.openrewrite.protobuf.tree.Comment;
-import org.openrewrite.protobuf.tree.Proto;
-import org.openrewrite.protobuf.tree.ProtoContainer;
-import org.openrewrite.protobuf.tree.ProtoRightPadded;
-import org.openrewrite.protobuf.tree.Space;
+import org.openrewrite.protobuf.tree.*;
 
 import java.util.List;
 

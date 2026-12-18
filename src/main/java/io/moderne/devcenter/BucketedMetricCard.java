@@ -19,14 +19,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Value;
 import org.intellij.lang.annotations.Language;
 import org.jspecify.annotations.Nullable;
-import org.openrewrite.Column;
-import org.openrewrite.DataTable;
-import org.openrewrite.DataTableExecutionContextView;
-import org.openrewrite.DataTableStore;
-import org.openrewrite.ExecutionContext;
-import org.openrewrite.Option;
-import org.openrewrite.Tree;
-import org.openrewrite.TreeVisitor;
+import org.openrewrite.*;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
