@@ -285,7 +285,7 @@ class DeprecationCardTest implements RewriteTest {
         @Test
         void scalaSources() {
             rewriteRun(
-              spec -> assertNoRows(spec),
+              DeprecationCardTest::assertNoRows,
               //language=scala
               scala(
                 """
@@ -302,7 +302,7 @@ class DeprecationCardTest implements RewriteTest {
         @Test
         void nonJvmSources() {
             rewriteRun(
-              spec -> assertNoRows(spec),
+              DeprecationCardTest::assertNoRows,
               text("@Deprecated")
             );
         }
