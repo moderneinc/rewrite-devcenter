@@ -159,7 +159,7 @@ class DevCenterTest implements RewriteTest {
         var devCenter = new DevCenter(recipe);
         devCenter.validate();
         assertThat(devCenter.getUpgradesAndMigrations())
-          .extracting(card -> card.getName())
+          .extracting(DevCenter.Card::getName)
           .contains("Deprecations")
           .allSatisfy(name -> assertThat(recipe.getDescription()).contains("**" + name + "**"));
     }
