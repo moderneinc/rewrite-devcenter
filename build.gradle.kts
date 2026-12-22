@@ -45,8 +45,6 @@ dependencies {
     // (e.g. io.moderne.prethink.quality.FindClassMetrics).
     implementation("io.moderne.recipe:rewrite-prethink:${rewriteVersion}")
 
-    implementation("org.slf4j:slf4j-api:1.7.+")
-
     // Line counting compiles against these; the first four reach the runtime classpath through rewrite-prethink
     // and rewrite-java-security, and the Moderne CLI bundles HCL and protobuf
     compileOnly("org.openrewrite:rewrite-docker")
