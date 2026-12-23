@@ -76,7 +76,7 @@ public final class PackageDependencies {
         List<Package> packages = new ArrayList<>();
         source.getMarkers().findFirst(NodeResolutionResult.class).ifPresent(node -> {
             for (List<NodeResolutionResult.Dependency> scope : Arrays.asList(node.getDependencies(), node.getDevDependencies(),
-                    node.getPeerDependencies(), node.getOptionalDependencies())) {
+              node.getPeerDependencies(), node.getOptionalDependencies())) {
                 for (NodeResolutionResult.Dependency d : scope) {
                     if (matchesGlob(d.getName(), packagePattern)) {
                         String version = d.getResolved() == null ? npmLowerBound(d.getVersionConstraint()) : d.getResolved().getVersion();

@@ -36,18 +36,18 @@ import static java.util.stream.Collectors.toList;
 public class PythonVersionUpgrade extends UpgradeMigrationCard {
 
     private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(?:>=|~=|==|>)\\s*(\\d+)\\.(\\d+)");
+      Pattern.compile("(?:>=|~=|==|>)\\s*(\\d+)\\.(\\d+)");
     private static final Pattern BARE_VERSION_PATTERN =
-            Pattern.compile("(\\d+)\\.(\\d+)");
+      Pattern.compile("(\\d+)\\.(\\d+)");
 
     @Option(displayName = "Minor version",
-            description = "The minor version of Python 3 to upgrade to.",
-            example = "13")
+      description = "The minor version of Python 3 to upgrade to.",
+      example = "13")
     int minorVersion;
 
     @Option(example = "org.openrewrite.python.migrate.UpgradeToPython313", displayName = "Upgrade recipe",
-        description = "The recipe to use to upgrade.",
-        required = false)
+      description = "The recipe to use to upgrade.",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -98,7 +98,7 @@ public class PythonVersionUpgrade extends UpgradeMigrationCard {
                                 }
 
                                 upgradesAndMigrations.insertRow(ctx, PythonVersionUpgrade.this,
-                                        measure, major + "." + minor);
+                                  measure, major + "." + minor);
                             }
                         }
                     });
@@ -123,8 +123,8 @@ public class PythonVersionUpgrade extends UpgradeMigrationCard {
     @Override
     public List<DevCenterMeasure> getMeasures() {
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumMinorVersion < minorVersion)
-                .collect(toList());
+          .filter(measure -> measure.minimumMinorVersion < minorVersion)
+          .collect(toList());
     }
 
     @Override

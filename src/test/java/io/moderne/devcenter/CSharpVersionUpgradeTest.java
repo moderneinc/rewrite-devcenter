@@ -36,14 +36,14 @@ class CSharpVersionUpgradeTest implements RewriteTest {
 
     private static MSBuildProject msBuildMarker(String... tfms) {
         List<MSBuildProject.TargetFramework> targetFrameworks = Stream.of(tfms)
-                .map(tfm -> MSBuildProject.TargetFramework.builder()
-                        .targetFramework(tfm)
-                        .build())
-                .toList();
+          .map(tfm -> MSBuildProject.TargetFramework.builder()
+            .targetFramework(tfm)
+            .build())
+          .toList();
         return MSBuildProject.builder()
-                .id(UUID.randomUUID())
-                .targetFrameworks(targetFrameworks)
-                .build();
+          .id(UUID.randomUUID())
+          .targetFrameworks(targetFrameworks)
+          .build();
     }
 
     private static Stream<Arguments> dotnetVersions() {
@@ -85,8 +85,8 @@ class CSharpVersionUpgradeTest implements RewriteTest {
     @MethodSource("dotnetVersions")
     @ParameterizedTest
     void detectsDotNetVersion(int targetMajor, String tfm,
-                              String expectedTfm,
-                              CSharpVersionUpgrade.Measure measure) {
+      String expectedTfm,
+      CSharpVersionUpgrade.Measure measure) {
         var recipe = new CSharpVersionUpgrade(targetMajor, null);
         rewriteRun(
           spec -> spec
@@ -131,8 +131,8 @@ class CSharpVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetMajor,
-                                                      List<CSharpVersionUpgrade.Measure> expectedMeasures,
-                                                      int expectedCompletedOrdinal) {
+      List<CSharpVersionUpgrade.Measure> expectedMeasures,
+      int expectedCompletedOrdinal) {
         var recipe = new CSharpVersionUpgrade(targetMajor, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

@@ -31,26 +31,26 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 public class PackageMigration extends UpgradeMigrationCard {
     @Option(displayName = "Card name",
-            description = "The display name of the DevCenter card.",
-            example = "Move from xUnit to TUnit")
+      description = "The display name of the DevCenter card.",
+      example = "Move from xUnit to TUnit")
     String cardName;
 
     @Option(displayName = "From package pattern",
-            description = "Glob pattern matching the npm, PyPI or NuGet packages or Go modules to move off. " +
-                          "PyPI and NuGet package names match case-insensitively.",
-            example = "xunit*")
+      description = "Glob pattern matching the npm, PyPI or NuGet packages or Go modules to move off. " +
+        "PyPI and NuGet package names match case-insensitively.",
+      example = "xunit*")
     String fromPackagePattern;
 
     @Option(displayName = "To package pattern",
-            description = "Glob pattern matching the npm, PyPI or NuGet packages or Go modules to move to. " +
-                          "PyPI and NuGet package names match case-insensitively.",
-            example = "TUnit*")
+      description = "Glob pattern matching the npm, PyPI or NuGet packages or Go modules to move to. " +
+        "PyPI and NuGet package names match case-insensitively.",
+      example = "TUnit*")
     String toPackagePattern;
 
     @Option(displayName = "Migration recipe",
-            description = "The recipe to use to migrate.",
-            required = false,
-            example = "OpenRewrite.Recipes.CSharp.Migration.TUnit.FromXUnit.MigrateFromXUnit")
+      description = "The recipe to use to migrate.",
+      required = false,
+      example = "OpenRewrite.Recipes.CSharp.Migration.TUnit.FromXUnit.MigrateFromXUnit")
     @Nullable
     String migrationRecipe;
 
@@ -62,7 +62,7 @@ public class PackageMigration extends UpgradeMigrationCard {
     }
 
     String description = "Determine the current state of a repository relative to a move from one npm, PyPI or NuGet package, or Go module, to another. " +
-                         "Only direct dependencies count, as those are what a project's own code uses.";
+      "Only direct dependencies count, as those are what a project's own code uses.";
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
@@ -78,7 +78,7 @@ public class PackageMigration extends UpgradeMigrationCard {
                 String to = PackageDependencies.findDirectDependency(source, toPackagePattern);
                 if (from != null) {
                     upgradesAndMigrations.insertRow(ctx, PackageMigration.this,
-                            to == null ? Measure.NotStarted : Measure.InProgress, from);
+                      to == null ? Measure.NotStarted : Measure.InProgress, from);
                 } else if (to != null) {
                     upgradesAndMigrations.insertRow(ctx, PackageMigration.this, Measure.Completed, to);
                 }

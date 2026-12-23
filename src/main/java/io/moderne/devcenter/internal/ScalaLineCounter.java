@@ -111,8 +111,8 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
     @Override
     public J visitModifier(J.Modifier mod, Counter c) {
         if (mod.getKeyword() != null && (mod.getType() == J.Modifier.Type.LanguageExtension ||
-                                         (mod.getType() == J.Modifier.Type.Private || mod.getType() == J.Modifier.Type.Protected) &&
-                                         mod.getKeyword().contains("["))) {
+          (mod.getType() == J.Modifier.Type.Private || mod.getType() == J.Modifier.Type.Protected) &&
+            mod.getKeyword().contains("["))) {
             Newlines.addText(c, mod.getKeyword());
         }
         return super.visitModifier(mod, c);
@@ -359,7 +359,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
         elements(method.getLeadingAnnotations(), c);
         for (J.Modifier m : method.getModifiers()) {
             if (m.getType() == J.Modifier.Type.LanguageExtension &&
-                ("def".equals(m.getKeyword()) || "given".equals(m.getKeyword()))) {
+              ("def".equals(m.getKeyword()) || "given".equals(m.getKeyword()))) {
                 space(m.getPrefix(), c);
             } else {
                 visit(m, c);
@@ -400,16 +400,16 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
         if (isCurried && actualBody != null) {
             J.Block block = actualBody instanceof J.Block ? (J.Block) actualBody : null;
             boolean isAbstract = block != null && block.getStatements().isEmpty() &&
-                                 block.getMarkers().findFirst(OmitBraces.class).isPresent();
+              block.getMarkers().findFirst(OmitBraces.class).isPresent();
             if (!isAbstract) {
                 if (!procedureSyntax) {
                     Space beforeEquals = method.getMarkers().findFirst(MethodBodyEqualsPrefix.class)
-                            .map(MethodBodyEqualsPrefix::getPrefix)
-                            .orElse(block != null ? block.getPrefix() : Space.SINGLE_SPACE);
+                      .map(MethodBodyEqualsPrefix::getPrefix)
+                      .orElse(block != null ? block.getPrefix() : Space.SINGLE_SPACE);
                     space(beforeEquals, c);
                 }
                 if (block != null && block.getMarkers().findFirst(OmitBraces.class).isPresent() &&
-                    block.getStatements().size() == 1) {
+                  block.getStatements().size() == 1) {
                     visit(block.getStatements().get(0), c);
                 } else {
                     visit(actualBody, c);
@@ -419,8 +419,8 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
             J.Block body = method.getBody();
             if (!procedureSyntax) {
                 space(method.getMarkers().findFirst(MethodBodyEqualsPrefix.class)
-                        .map(MethodBodyEqualsPrefix::getPrefix)
-                        .orElse(body.getPrefix()), c);
+                  .map(MethodBodyEqualsPrefix::getPrefix)
+                  .orElse(body.getPrefix()), c);
             }
             if (body.getMarkers().findFirst(OmitBraces.class).isPresent() && body.getStatements().size() == 1) {
                 space(body.getPrefix(), c);
@@ -452,7 +452,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
     private void parameterNameTypeAndDefault(J.VariableDeclarations varDecl, boolean honorOmitName, Counter c) {
         List<J.VariableDeclarations.NamedVariable> variables = varDecl.getVariables();
         boolean omitName = honorOmitName && !variables.isEmpty() &&
-                           variables.get(0).getMarkers().findFirst(OmitName.class).isPresent();
+          variables.get(0).getMarkers().findFirst(OmitName.class).isPresent();
         if (!omitName && !variables.isEmpty()) {
             visit(variables.get(0).getName(), c);
         }
@@ -503,8 +503,8 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
         JContainer<J.TypeParameter> typeParams = classDecl.getPadding().getTypeParameters();
         JContainer<Statement> primaryConstructor = classDecl.getPadding().getPrimaryConstructor();
         if (!isObject && classDecl.getKind() != J.ClassDeclaration.Kind.Type.Interface &&
-            (classDecl.getImplements() == null || classDecl.getImplements().isEmpty()) &&
-            primaryConstructor == null && (typeParams == null || typeParams.getElements().isEmpty())) {
+          (classDecl.getImplements() == null || classDecl.getImplements().isEmpty()) &&
+          primaryConstructor == null && (typeParams == null || typeParams.getElements().isEmpty())) {
             return super.visitClassDeclaration(classDecl, c);
         }
 
@@ -530,7 +530,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
             space(primaryConstructor.getBefore(), c);
             parameters(primaryConstructor.getPadding().getElements(), true, c);
             primaryConstructor.getMarkers().findFirst(ExtraConstructorParamLists.class)
-                    .ifPresent(m -> Newlines.addText(c, m.text()));
+              .ifPresent(m -> Newlines.addText(c, m.text()));
         }
         leftPadded(classDecl.getPadding().getExtends(), c);
         JContainer<TypeTree> implementations = classDecl.getPadding().getImplements();
@@ -553,7 +553,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
     public J visitBlock(J.Block block, Counter c) {
         space(block.getPrefix(), c);
         boolean braced = !block.getMarkers().findFirst(OmitBraces.class).isPresent() &&
-                         !block.getMarkers().findFirst(IndentedSyntax.class).isPresent();
+          !block.getMarkers().findFirst(IndentedSyntax.class).isPresent();
         if (braced && block.isStatic()) {
             space(block.getPadding().getStatic().getAfter(), c);
         }
@@ -607,7 +607,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
         space(fc.getPrefix(), c);
         rightPadded(fc.getPadding().getFunction(), c);
         if (fc.getMarkers().findFirst(BlockArgument.class).isPresent() ||
-            fc.getMarkers().findFirst(IndentedSyntax.class).isPresent()) {
+          fc.getMarkers().findFirst(IndentedSyntax.class).isPresent()) {
             elements(fc.getArguments(), c);
         } else {
             container(fc.getPadding().getArguments(), c);
@@ -715,7 +715,7 @@ final class ScalaLineCounter extends ScalaVisitor<Counter> {
     public J visitParameterizedType(J.ParameterizedType type, Counter c) {
         JContainer<Expression> typeParameters = type.getPadding().getTypeParameters();
         if (type.getMarkers().findFirst(InfixTypeNotation.class).isPresent() && typeParameters != null &&
-            typeParameters.getPadding().getElements().size() == 2) {
+          typeParameters.getPadding().getElements().size() == 2) {
             space(type.getPrefix(), c);
             List<JRightPadded<Expression>> operands = typeParameters.getPadding().getElements();
             rightPadded(operands.get(0), c);

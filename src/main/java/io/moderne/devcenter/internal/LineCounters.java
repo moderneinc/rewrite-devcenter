@@ -55,27 +55,27 @@ import java.util.Set;
 public final class LineCounters {
 
     private static final Set<String> SUPPORTED = new HashSet<>(Arrays.asList(
-            "org.openrewrite.java.tree.J$CompilationUnit",
-            "org.openrewrite.kotlin.tree.K$CompilationUnit",
-            "org.openrewrite.groovy.tree.G$CompilationUnit",
-            "org.openrewrite.scala.tree.S$CompilationUnit",
-            "org.openrewrite.ruby.tree.Rb$CompilationUnit",
-            "org.openrewrite.javascript.tree.JS$CompilationUnit",
-            "org.openrewrite.python.tree.Py$CompilationUnit",
-            "org.openrewrite.csharp.tree.Cs$CompilationUnit",
-            "org.openrewrite.golang.tree.Go$CompilationUnit",
-            "org.openrewrite.golang.tree.GoMod",
-            "org.openrewrite.golang.tree.GoSum",
-            "org.openrewrite.xml.tree.Xml$Document",
-            "org.openrewrite.yaml.tree.Yaml$Documents",
-            "org.openrewrite.json.tree.Json$Document",
-            "org.openrewrite.properties.tree.Properties$File",
-            "org.openrewrite.toml.tree.Toml$Document",
-            "org.openrewrite.docker.tree.Docker$File",
-            "org.openrewrite.hcl.tree.Hcl$ConfigFile",
-            "org.openrewrite.protobuf.tree.Proto$Document",
-            "org.openrewrite.text.PlainText",
-            "org.openrewrite.tree.ParseError"
+      "org.openrewrite.java.tree.J$CompilationUnit",
+      "org.openrewrite.kotlin.tree.K$CompilationUnit",
+      "org.openrewrite.groovy.tree.G$CompilationUnit",
+      "org.openrewrite.scala.tree.S$CompilationUnit",
+      "org.openrewrite.ruby.tree.Rb$CompilationUnit",
+      "org.openrewrite.javascript.tree.JS$CompilationUnit",
+      "org.openrewrite.python.tree.Py$CompilationUnit",
+      "org.openrewrite.csharp.tree.Cs$CompilationUnit",
+      "org.openrewrite.golang.tree.Go$CompilationUnit",
+      "org.openrewrite.golang.tree.GoMod",
+      "org.openrewrite.golang.tree.GoSum",
+      "org.openrewrite.xml.tree.Xml$Document",
+      "org.openrewrite.yaml.tree.Yaml$Documents",
+      "org.openrewrite.json.tree.Json$Document",
+      "org.openrewrite.properties.tree.Properties$File",
+      "org.openrewrite.toml.tree.Toml$Document",
+      "org.openrewrite.docker.tree.Docker$File",
+      "org.openrewrite.hcl.tree.Hcl$ConfigFile",
+      "org.openrewrite.protobuf.tree.Proto$Document",
+      "org.openrewrite.text.PlainText",
+      "org.openrewrite.tree.ParseError"
     ));
 
     private LineCounters() {

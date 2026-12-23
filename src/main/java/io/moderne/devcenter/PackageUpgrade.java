@@ -28,26 +28,26 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 public class PackageUpgrade extends UpgradeMigrationCard {
     @Option(displayName = "Card name",
-            description = "The display name of the DevCenter card.",
-            example = "Move to LangChain 1.0")
+      description = "The display name of the DevCenter card.",
+      example = "Move to LangChain 1.0")
     String cardName;
 
     @Option(displayName = "Package pattern",
-            description = "Glob pattern used to match npm, PyPI and NuGet package names and Go module paths. " +
-                          "PyPI and NuGet package names match case-insensitively.",
-            example = "langchain")
+      description = "Glob pattern used to match npm, PyPI and NuGet package names and Go module paths. " +
+        "PyPI and NuGet package names match case-insensitively.",
+      example = "langchain")
     String packagePattern;
 
     @Option(displayName = "Target version",
-            description = "The target version of the upgrade. " +
-                          "Specify the version out to the desired patch version.",
-            example = "1.0.0")
+      description = "The target version of the upgrade. " +
+        "Specify the version out to the desired patch version.",
+      example = "1.0.0")
     String version;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            required = false,
-            example = "org.openrewrite.python.migrate.langchain.UpgradeToLangChain1")
+      description = "The recipe to use to upgrade.",
+      required = false,
+      example = "org.openrewrite.python.migrate.langchain.UpgradeToLangChain1")
     @Nullable
     String upgradeRecipe;
 

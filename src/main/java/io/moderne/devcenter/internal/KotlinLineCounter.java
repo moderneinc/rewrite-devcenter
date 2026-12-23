@@ -55,12 +55,12 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
     // Wrappers, brace-less blocks and empty or implicit nodes print no text of their own
     private static boolean printsSyntax(J tree) {
         if (tree instanceof K.CompilationUnit || tree instanceof J.Empty || tree instanceof K.ExpressionStatement ||
-            tree instanceof K.StatementExpression || tree instanceof J.Lambda.Parameters || isImplicit(tree)) {
+          tree instanceof K.StatementExpression || tree instanceof J.Lambda.Parameters || isImplicit(tree)) {
             return false;
         }
         return !(tree instanceof J.Block) ||
-               !tree.getMarkers().findFirst(OmitBraces.class).isPresent() &&
-               !tree.getMarkers().findFirst(org.openrewrite.kotlin.marker.OmitBraces.class).isPresent();
+          !tree.getMarkers().findFirst(OmitBraces.class).isPresent() &&
+            !tree.getMarkers().findFirst(org.openrewrite.kotlin.marker.OmitBraces.class).isPresent();
     }
 
     @Override
@@ -165,8 +165,8 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
         if (classDecl.getMarkers().findFirst(PrimaryConstructor.class).isPresent()) {
             for (Statement statement : classDecl.getBody().getStatements()) {
                 if (statement instanceof J.MethodDeclaration &&
-                    statement.getMarkers().findFirst(PrimaryConstructor.class).isPresent() &&
-                    !isImplicit(statement)) {
+                  statement.getMarkers().findFirst(PrimaryConstructor.class).isPresent() &&
+                  !isImplicit(statement)) {
                     J.MethodDeclaration method = (J.MethodDeclaration) statement;
                     beforeSyntax(method, c);
                     visit(method.getLeadingAnnotations(), c);
@@ -318,7 +318,7 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
     @Override
     public J visitMethodDeclaration(K.MethodDeclaration methodDeclaration, Counter c) {
         methodDeclaration(methodDeclaration.getMethodDeclaration(), methodDeclaration.getTypeConstraints(),
-                methodDeclaration.getContextParameters(), c);
+          methodDeclaration.getContextParameters(), c);
         return methodDeclaration;
     }
 
@@ -329,7 +329,7 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
     }
 
     private void methodDeclaration(J.MethodDeclaration method, K.@Nullable TypeConstraints typeConstraints,
-                                   K.@Nullable ContextParameters contextParameters, Counter c) {
+      K.@Nullable ContextParameters contextParameters, Counter c) {
         if (isImplicit(method) || method.getMarkers().findFirst(PrimaryConstructor.class).isPresent()) {
             return;
         }
@@ -509,7 +509,7 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
     @Override
     public J visitUnary(J.Unary unary, Counter c) {
         if (unary.getOperator() == J.Unary.Type.Not && unary.getExpression() instanceof K.Binary &&
-            ((K.Binary) unary.getExpression()).getOperator() == K.Binary.Type.NotContains) {
+          ((K.Binary) unary.getExpression()).getOperator() == K.Binary.Type.NotContains) {
             // The "!" is printed as part of "!in"
             beforeSyntax(unary, c);
             visit(unary.getExpression(), c);
@@ -621,7 +621,7 @@ final class KotlinLineCounter extends KotlinVisitor<Counter> {
 
     private void typeReferencePrefix(Markers markers, Counter c) {
         markers.findFirst(TypeReferencePrefix.class)
-                .ifPresent(prefix -> visitSpace(prefix.getPrefix(), Space.Location.LANGUAGE_EXTENSION, c));
+          .ifPresent(prefix -> visitSpace(prefix.getPrefix(), Space.Location.LANGUAGE_EXTENSION, c));
     }
 
     private void beforeSyntax(J j, Counter c) {

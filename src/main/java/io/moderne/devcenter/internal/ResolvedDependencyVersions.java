@@ -45,10 +45,10 @@ public final class ResolvedDependencyVersions {
 
     /** Read the current recipe run's model when a context is available. */
     public static List<String> findVersions(SourceFile source, String groupIdPattern, String artifactIdPattern,
-                                            @Nullable ExecutionContext ctx) {
+      @Nullable ExecutionContext ctx) {
         Set<String> versions = new LinkedHashSet<>();
         (ctx == null ? source.getMarkers().findFirst(MavenResolutionResult.class) :
-                MavenExecutionContextView.view(ctx).getResolutionResult(source)).ifPresent(mrr -> {
+          MavenExecutionContextView.view(ctx).getResolutionResult(source)).ifPresent(mrr -> {
             for (ResolvedDependency d : mrr.findDependencies(groupIdPattern, artifactIdPattern, null)) {
                 versions.add(d.getVersion());
             }
@@ -75,7 +75,7 @@ public final class ResolvedDependencyVersions {
      * a dependency is reached by and so can't be decided with a shared visited set.
      */
     private static boolean collectVersions(ResolvedDependency dependency, String groupIdPattern, String artifactIdPattern,
-                                           Set<ResolvedDependency> visited, Set<String> found) {
+      Set<ResolvedDependency> visited, Set<String> found) {
         if (!visited.add(dependency)) {
             return true;
         }

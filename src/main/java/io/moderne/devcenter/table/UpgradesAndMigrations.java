@@ -59,14 +59,14 @@ public class UpgradesAndMigrations extends DataTable<UpgradesAndMigrations.Row> 
     }
 
     public <E extends DevCenterMeasure> void insertRow(ExecutionContext ctx,
-                                                       UpgradeMigrationCard recipe,
-                                                       E measure,
-                                                       @Nullable String currentMinimumVersion) {
+      UpgradeMigrationCard recipe,
+      E measure,
+      @Nullable String currentMinimumVersion) {
         insertRow(ctx, new UpgradesAndMigrations.Row(
-                recipe.getInstanceName(),
-                recipe.ordinal(measure),
-                measure.getName(),
-                currentMinimumVersion
+          recipe.getInstanceName(),
+          recipe.ordinal(measure),
+          measure.getName(),
+          currentMinimumVersion
         ));
     }
 
@@ -120,9 +120,9 @@ public class UpgradesAndMigrations extends DataTable<UpgradesAndMigrations.Row> 
             return b;
         }
         if (!Objects.equals(a.getCurrentMinimumVersion(), b.getCurrentMinimumVersion()) &&
-            new LatestRelease(null).compare(null,
-                    a.getCurrentMinimumVersion() == null ? "999" : a.getCurrentMinimumVersion(),
-                    b.getCurrentMinimumVersion()) > 0) {
+          new LatestRelease(null).compare(null,
+            a.getCurrentMinimumVersion() == null ? "999" : a.getCurrentMinimumVersion(),
+            b.getCurrentMinimumVersion()) > 0) {
             return b;
         }
         return a;
@@ -131,25 +131,25 @@ public class UpgradesAndMigrations extends DataTable<UpgradesAndMigrations.Row> 
     @Value
     public static class Row {
         @Column(
-                displayName = "Card",
-                description = "The display name of the DevCenter card"
+          displayName = "Card",
+          description = "The display name of the DevCenter card"
         )
         String card;
 
         @Column(
-                displayName = "Ordinal",
-                description = "The ordinal position of this value relative to other values."
+          displayName = "Ordinal",
+          description = "The ordinal position of this value relative to other values."
         )
         int ordinal;
 
         @Column(
-                displayName = "Value",
-                description = "The display value of the current state of this repository."
+          displayName = "Value",
+          description = "The display value of the current state of this repository."
         )
         String value;
 
         @Column(displayName = "Minimum version",
-                description = "The minimum matching version that is currently in use.")
+          description = "The minimum matching version that is currently in use.")
         @Nullable
         String currentMinimumVersion;
     }

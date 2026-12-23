@@ -30,30 +30,30 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = false)
 public class LibraryUpgrade extends UpgradeMigrationCard {
     @Option(displayName = "Card name",
-            description = "The display name of the DevCenter card.",
-            example = "Move to Spring Boot 4.0")
+      description = "The display name of the DevCenter card.",
+      example = "Move to Spring Boot 4.0")
     String cardName;
 
     @Option(displayName = "Group pattern",
-            description = "Group glob pattern used to match dependencies.",
-            example = "com.fasterxml.jackson.module")
+      description = "Group glob pattern used to match dependencies.",
+      example = "com.fasterxml.jackson.module")
     String groupIdPattern;
 
     @Option(displayName = "Artifact pattern",
-            description = "Artifact glob pattern used to match dependencies.",
-            example = "jackson-module-*")
+      description = "Artifact glob pattern used to match dependencies.",
+      example = "jackson-module-*")
     String artifactIdPattern;
 
     @Option(displayName = "Target version",
-            description = "The target version of the upgrade. " +
-                          "Specify the version out to the desired patch version.",
-            example = "3.4.1")
+      description = "The target version of the upgrade. " +
+        "Specify the version out to the desired patch version.",
+      example = "3.4.1")
     String version;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            required = false,
-            example = "io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5")
+      description = "The recipe to use to upgrade.",
+      required = false,
+      example = "io.moderne.java.spring.boot3.UpgradeSpringBoot_3_5")
     @Nullable
     String upgradeRecipe;
 

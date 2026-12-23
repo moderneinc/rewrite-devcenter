@@ -57,7 +57,7 @@ public class DevCenter {
         if (recipe.getOptions().stream().noneMatch(OptionDescriptor::isRequired)) {
             for (DataTableDescriptor dataTable : recipe.getDataTables()) {
                 if (dataTable.getName().equals(UpgradesAndMigrations.class.getName()) ||
-                    dataTable.getName().equals(SecurityIssues.class.getName())) {
+                  dataTable.getName().equals(SecurityIssues.class.getName())) {
                     return true;
                 }
             }
@@ -185,18 +185,18 @@ public class DevCenter {
     private List<Card> getUpgradesAndMigrationsRecursive(Recipe recipe, List<Card> upgradesAndMigrations) {
         try {
             Class<?> umcClass = Class.forName(
-                    "io.moderne.devcenter.UpgradeMigrationCard",
-                    false,
-                    recipe.getClass().getClassLoader()
+              "io.moderne.devcenter.UpgradeMigrationCard",
+              false,
+              recipe.getClass().getClassLoader()
             );
             if (umcClass.isInstance(recipe)) {
                 //noinspection unchecked
                 upgradesAndMigrations.add(new Card(
-                        recipe.getInstanceName(),
-                        recipe.getDescription(),
-                        (String) umcClass.getMethod("getFixRecipeId").invoke(recipe),
-                        (List<DevCenterMeasure>) umcClass.getMethod("getMeasures").invoke(recipe),
-                        Aggregation.PER_REPOSITORY
+                  recipe.getInstanceName(),
+                  recipe.getDescription(),
+                  (String) umcClass.getMethod("getFixRecipeId").invoke(recipe),
+                  (List<DevCenterMeasure>) umcClass.getMethod("getMeasures").invoke(recipe),
+                  Aggregation.PER_REPOSITORY
                 ));
             }
         } catch (ClassNotFoundException e) {
@@ -243,11 +243,11 @@ public class DevCenter {
                 }
                 try {
                     allSecurity.add(new Card(
-                            recipe.getInstanceName(),
-                            recipe.getDescription(),
-                            (String) subRecipe.getClass().getMethod("getFixRecipe").invoke(subRecipe),
-                            measures,
-                            Aggregation.PER_OCCURRENCE
+                      recipe.getInstanceName(),
+                      recipe.getDescription(),
+                      (String) subRecipe.getClass().getMethod("getFixRecipe").invoke(subRecipe),
+                      measures,
+                      Aggregation.PER_OCCURRENCE
                     ));
                 } catch (ReflectiveOperationException e) {
                     throw new RuntimeException("Failed to access ReportAsSecurityIssues", e);
