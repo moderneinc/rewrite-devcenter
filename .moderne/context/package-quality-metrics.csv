@@ -1,5 +1,5 @@
 Package name,Afferent coupling (Ca),Efferent coupling (Ce),Instability,Abstractness,Distance from main sequence,In cycle,Cycle members
 io.moderne.devcenter.table,1,1,0.5,0.0,0.5,true,"io.moderne.devcenter,io.moderne.devcenter.table"
-io.moderne.devcenter,2,2,0.5,0.02631578947368421,0.4736842105263158,true,"io.moderne.devcenter,io.moderne.devcenter.table"
+io.moderne.devcenter,2,2,0.5,0.021505376344086023,0.478494623655914,true,"io.moderne.devcenter,io.moderne.devcenter.table"
 io.moderne.devcenter.result,0,1,1.0,0.0,0.0,false,
 io.moderne.devcenter.internal,1,0,0.0,0.0,1.0,false,

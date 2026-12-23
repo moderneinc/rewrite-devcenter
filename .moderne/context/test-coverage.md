@@ -21,4 +21,5 @@ Maps test methods to the implementation methods they exercise.
 | Implementation class | The fully qualified name of the implementation class. |
 | Implementation method | The signature of the implementation method being tested. |
 | Test checksum | SHA-256 checksum of the test method source code for cache validation. |
+| Confidence | How sure the link between test and implementation is: `high` when the test body uses an imported symbol, `medium` when the link goes through a path alias, a barrel file, a local helper or a `beforeEach` hook, `low` when it rests on file naming only. Empty when the language recipe does not say. |
 
