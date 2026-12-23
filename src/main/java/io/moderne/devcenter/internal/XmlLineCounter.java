@@ -43,10 +43,7 @@ final class XmlLineCounter extends PrintOrderLineCounter {
         }
         text(document.getPrefix());
         prolog(document.getProlog());
-        // An empty document has no root
-        if (document.getRoot() != null) {
-            tag(document.getRoot());
-        }
+        nodes(document.getRoots());
         text(document.getEof());
     }
 

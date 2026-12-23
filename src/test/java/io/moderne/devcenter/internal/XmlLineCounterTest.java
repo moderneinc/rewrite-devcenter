@@ -122,6 +122,18 @@ class XmlLineCounterTest {
                 type=text>
             </body>
             </html>
+            """,
+          """
+            <!DOCTYPE html>
+            <!-- a fragment
+                 of several elements -->
+            <% if (a) {
+               %>
+            <p>one</p>
+            text
+              between
+            <p>two</p>
+            <% } %>
             """
         );
     }
