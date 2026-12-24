@@ -76,7 +76,7 @@ class LineCountersTest {
               .filter(c -> !c.isInterface() && !c.isAbstract())
               .map(ClassInfo::loadClass)
               .filter(c -> !Quark.class.isAssignableFrom(c) && !Binary.class.isAssignableFrom(c) &&
-                           !Remote.class.isAssignableFrom(c) && !LineCounters.supports(c))
+                !Remote.class.isAssignableFrom(c) && !LineCounters.supports(c))
               .map(Class::getName)
               .toList();
             assertThat(uncounted).isEmpty();
@@ -93,7 +93,7 @@ class LineCountersTest {
         Files.writeString(proxy, "public class LazyText extends org.openrewrite.text.PlainText {}");
         assertThat(ToolProvider.getSystemJavaCompiler().run(null, null, null,
           "-d", temp.toString(), base.toString(), proxy.toString())).isZero();
-        try (URLClassLoader loader = new URLClassLoader(new URL[] {temp.toUri().toURL()}, null)) {
+        try (URLClassLoader loader = new URLClassLoader(new URL[]{temp.toUri().toURL()}, null)) {
             assertThat(LineCounters.supports(loader.loadClass("org.openrewrite.text.PlainText"))).isTrue();
             assertThat(LineCounters.supports(loader.loadClass("LazyText"))).isTrue();
         }

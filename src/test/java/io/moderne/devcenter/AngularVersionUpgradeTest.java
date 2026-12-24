@@ -109,7 +109,7 @@ class AngularVersionUpgradeTest implements RewriteTest {
     @MethodSource("angularVersions")
     @ParameterizedTest
     void detectsAngularVersion(int targetMajor, String constraint, @Nullable String resolvedVersion,
-                               int expectedMajor, AngularVersionUpgrade.Measure measure) {
+      int expectedMajor, AngularVersionUpgrade.Measure measure) {
         var recipe = new AngularVersionUpgrade(targetMajor, null);
         rewriteRun(
           spec -> spec
@@ -143,8 +143,8 @@ class AngularVersionUpgradeTest implements RewriteTest {
     @MethodSource("targetAndMeasures")
     @ParameterizedTest
     void measuresFilterUnreachableLagBuckets(int targetMajor,
-                                             List<AngularVersionUpgrade.Measure> expectedMeasures,
-                                             int expectedCompletedOrdinal) {
+      List<AngularVersionUpgrade.Measure> expectedMeasures,
+      int expectedCompletedOrdinal) {
         var recipe = new AngularVersionUpgrade(targetMajor, null);
         assertThat(recipe.getMeasures()).containsExactlyElementsOf(expectedMeasures);
         assertThat(recipe.ordinal(AngularVersionUpgrade.Measure.Completed)).isEqualTo(expectedCompletedOrdinal);

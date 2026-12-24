@@ -36,14 +36,14 @@ import static java.util.stream.Collectors.toList;
 public class GroovyVersionUpgrade extends UpgradeMigrationCard {
 
     @Option(displayName = "Major version",
-            description = "The major version of Groovy to upgrade to.",
-            example = "4")
+      description = "The major version of Groovy to upgrade to.",
+      example = "4")
     int majorVersion;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            example = "org.openrewrite.groovy.migrate.UpgradeToGroovy4",
-            required = false)
+      description = "The recipe to use to upgrade.",
+      example = "org.openrewrite.groovy.migrate.UpgradeToGroovy4",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -104,8 +104,8 @@ public class GroovyVersionUpgrade extends UpgradeMigrationCard {
     @Override
     public List<DevCenterMeasure> getMeasures() {
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumMajorVersion < majorVersion)
-                .collect(toList());
+          .filter(measure -> measure.minimumMajorVersion < majorVersion)
+          .collect(toList());
     }
 
     @Override

@@ -39,24 +39,24 @@ import java.util.Objects;
 public enum AggregationFunction {
 
     MIN {
-        @Override
-        public @Nullable Double apply(List<?> values) {
-            return values.stream()
-                    .map(AggregationFunction::toDouble)
-                    .filter(Objects::nonNull)
-                    .min(Comparator.naturalOrder())
-                    .orElse(null);
-        }
-    },
+    @Override
+    public @Nullable Double apply(List<?> values) {
+        return values.stream()
+          .map(AggregationFunction::toDouble)
+          .filter(Objects::nonNull)
+          .min(Comparator.naturalOrder())
+          .orElse(null);
+    }
+},
 
     MAX {
         @Override
         public @Nullable Double apply(List<?> values) {
             return values.stream()
-                    .map(AggregationFunction::toDouble)
-                    .filter(Objects::nonNull)
-                    .max(Comparator.naturalOrder())
-                    .orElse(null);
+              .map(AggregationFunction::toDouble)
+              .filter(Objects::nonNull)
+              .max(Comparator.naturalOrder())
+              .orElse(null);
         }
     },
 
@@ -64,10 +64,10 @@ public enum AggregationFunction {
         @Override
         public @Nullable Double apply(List<?> values) {
             return values.stream()
-                    .map(AggregationFunction::toDouble)
-                    .filter(Objects::nonNull)
-                    .reduce(Double::sum)
-                    .orElse(null);
+              .map(AggregationFunction::toDouble)
+              .filter(Objects::nonNull)
+              .reduce(Double::sum)
+              .orElse(null);
         }
     },
 
@@ -75,10 +75,10 @@ public enum AggregationFunction {
         @Override
         public @Nullable Double apply(List<?> values) {
             DoubleSummaryStatistics stats = values.stream()
-                    .map(AggregationFunction::toDouble)
-                    .filter(Objects::nonNull)
-                    .mapToDouble(Double::doubleValue)
-                    .summaryStatistics();
+              .map(AggregationFunction::toDouble)
+              .filter(Objects::nonNull)
+              .mapToDouble(Double::doubleValue)
+              .summaryStatistics();
             return stats.getCount() == 0 ? null : stats.getAverage();
         }
     },
@@ -104,9 +104,9 @@ public enum AggregationFunction {
         @Override
         public Double apply(List<?> values) {
             return (double) values.stream()
-                    .filter(Objects::nonNull)
-                    .distinct()
-                    .count();
+              .filter(Objects::nonNull)
+              .distinct()
+              .count();
         }
     };
 
@@ -132,7 +132,7 @@ public enum AggregationFunction {
             }
         }
         throw new IllegalArgumentException(
-                "Unknown aggregation: \"" + value + "\". Expected one of MIN, MAX, SUM, AVERAGE, COUNT, UNIQUE.");
+          "Unknown aggregation: \"" + value + "\". Expected one of MIN, MAX, SUM, AVERAGE, COUNT, UNIQUE.");
     }
 
     private static @Nullable Double toDouble(@Nullable Object o) {

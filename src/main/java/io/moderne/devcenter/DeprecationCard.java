@@ -38,7 +38,7 @@ public class DeprecationCard extends UpgradeMigrationCard {
 
     @Getter
     final String description = "Find whether a repository uses deprecated classes, methods, or fields outside of " +
-            "deprecated code, or only declares deprecated API of its own. Each use and declaration is marked as a search result.";
+      "deprecated code, or only declares deprecated API of its own. Each use and declaration is marked as a search result.";
 
     @Override
     public String getInstanceName() {
@@ -52,8 +52,8 @@ public class DeprecationCard extends UpgradeMigrationCard {
             public boolean isAcceptable(SourceFile sourceFile, ExecutionContext ctx) {
                 // Not Scala, whose method types lack annotations, so uses of deprecated API would go unnoticed
                 return sourceFile instanceof J.CompilationUnit ||
-                       sourceFile instanceof K.CompilationUnit ||
-                       sourceFile instanceof G.CompilationUnit;
+                  sourceFile instanceof K.CompilationUnit ||
+                  sourceFile instanceof G.CompilationUnit;
             }
 
             @Override
@@ -74,7 +74,7 @@ public class DeprecationCard extends UpgradeMigrationCard {
 
                 marked = FIND_DEPRECATED_DECLARATIONS.getVisitor().visit(tree, ctx);
                 upgradesAndMigrations.insertRow(ctx, DeprecationCard.this,
-                        marked != tree ? Measure.DefinesDeprecated : Measure.Completed, null);
+                  marked != tree ? Measure.DefinesDeprecated : Measure.Completed, null);
                 return marked;
             }
         };

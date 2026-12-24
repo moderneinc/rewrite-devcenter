@@ -36,10 +36,10 @@ class PythonVersionUpgradeTest implements RewriteTest {
 
     private static PythonResolutionResult pythonMarker(String requiresPython) {
         return new PythonResolutionResult(
-                UUID.randomUUID(), "test-project", "1.0.0", null, null,
-                ".", requiresPython, null,
-                List.of(), List.of(), Map.of(), Map.of(),
-                List.of(), List.of(), List.of(), null, null
+          UUID.randomUUID(), "test-project", "1.0.0", null, null,
+          ".", requiresPython, null,
+          List.of(), List.of(), Map.of(), Map.of(),
+          List.of(), List.of(), List.of(), null, null
         );
     }
 
@@ -66,8 +66,8 @@ class PythonVersionUpgradeTest implements RewriteTest {
     @MethodSource("pythonVersions")
     @ParameterizedTest
     void detectsPythonVersion(int targetMinor, String requiresPython,
-                              String expectedVersion,
-                              PythonVersionUpgrade.Measure measure) {
+      String expectedVersion,
+      PythonVersionUpgrade.Measure measure) {
         var recipe = new PythonVersionUpgrade(targetMinor, null);
         rewriteRun(
           spec -> spec
@@ -120,8 +120,8 @@ class PythonVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetMinor,
-                                                      List<PythonVersionUpgrade.Measure> expectedMeasures,
-                                                      int expectedCompletedOrdinal) {
+      List<PythonVersionUpgrade.Measure> expectedMeasures,
+      int expectedCompletedOrdinal) {
         var recipe = new PythonVersionUpgrade(targetMinor, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

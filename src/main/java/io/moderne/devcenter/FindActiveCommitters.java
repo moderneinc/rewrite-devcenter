@@ -41,7 +41,7 @@ public class FindActiveCommitters extends Recipe {
     String displayName = "Find active committers on repositories";
 
     String description = "List the committers on a repository whose most recent commit falls within the " +
-                         "last 90 days, for the DevCenter contributing developers statistic.";
+      "last 90 days, for the DevCenter contributing developers statistic.";
 
     @Override
     public List<Recipe> getRecipeList() {

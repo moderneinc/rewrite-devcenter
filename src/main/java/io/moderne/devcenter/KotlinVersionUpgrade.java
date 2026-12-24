@@ -38,13 +38,13 @@ import static java.util.stream.Collectors.toList;
 public class KotlinVersionUpgrade extends UpgradeMigrationCard {
 
     @Option(displayName = "Target Kotlin version",
-            description = "The target Kotlin version to upgrade to, in major.minor format.",
-            example = "2.1")
+      description = "The target Kotlin version to upgrade to, in major.minor format.",
+      example = "2.1")
     String version;
 
     @Option(example = "org.openrewrite.kotlin.migrate.UpgradeToKotlin2", displayName = "Upgrade recipe",
-        description = "The recipe to use to upgrade.",
-        required = false)
+      description = "The recipe to use to upgrade.",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -97,20 +97,20 @@ public class KotlinVersionUpgrade extends UpgradeMigrationCard {
      */
     private static boolean compilesKotlin(SourceFile sourceFile, ExecutionContext ctx) {
         return sourceFile.getMarkers().findFirst(GradleProject.class)
-                       .filter(gp -> gp.getPlugins().stream()
-                               .anyMatch(p -> p.getFullyQualifiedClassName().startsWith("org.jetbrains.kotlin.gradle.plugin.")))
-                       .isPresent() ||
-               MavenExecutionContextView.view(ctx).getResolutionResult(sourceFile)
-                       .filter(mrr -> mrr.getPom().getPlugins().stream()
-                               .anyMatch(p -> "org.jetbrains.kotlin".equals(p.getGroupId()) && "kotlin-maven-plugin".equals(p.getArtifactId())))
-                       .isPresent();
+          .filter(gp -> gp.getPlugins().stream()
+            .anyMatch(p -> p.getFullyQualifiedClassName().startsWith("org.jetbrains.kotlin.gradle.plugin.")))
+          .isPresent() ||
+          MavenExecutionContextView.view(ctx).getResolutionResult(sourceFile)
+            .filter(mrr -> mrr.getPom().getPlugins().stream()
+              .anyMatch(p -> "org.jetbrains.kotlin".equals(p.getGroupId()) && "kotlin-maven-plugin".equals(p.getArtifactId())))
+            .isPresent();
     }
 
     static int[] parseVersion(String version) {
         String[] parts = version.split("\\.");
         return new int[]{
-                Integer.parseInt(parts[0]),
-                parts.length > 1 ? Integer.parseInt(parts[1]) : 0
+          Integer.parseInt(parts[0]),
+          parts.length > 1 ? Integer.parseInt(parts[1]) : 0
         };
     }
 
@@ -125,9 +125,9 @@ public class KotlinVersionUpgrade extends UpgradeMigrationCard {
     public List<DevCenterMeasure> getMeasures() {
         int[] target = parseVersion(version);
         return Stream.of(Measure.values())
-                .filter(measure -> compareMajorMinor(
-                        new int[]{measure.minimumMajor, measure.minimumMinor}, target) < 0)
-                .collect(toList());
+          .filter(measure -> compareMajorMinor(
+            new int[]{measure.minimumMajor, measure.minimumMinor}, target) < 0)
+          .collect(toList());
     }
 
     @Override

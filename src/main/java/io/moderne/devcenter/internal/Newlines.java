@@ -190,7 +190,7 @@ final class Newlines {
             List<CsDocComment> body = ((CsDocComment.DocComment) last).getBody();
             CsDocComment tail = body.isEmpty() ? null : body.get(body.size() - 1);
             return tail instanceof CsDocComment.LineBreak && ((CsDocComment.LineBreak) tail).getMargin().endsWith("\n") ||
-                   tail instanceof CsDocComment.XmlText && ((CsDocComment.XmlText) tail).getText().endsWith("\n");
+              tail instanceof CsDocComment.XmlText && ((CsDocComment.XmlText) tail).getText().endsWith("\n");
         }
         // Block Javadoc ends with "*/", and markdown Javadoc with its last line's text
         return false;

@@ -179,7 +179,7 @@ class KotlinVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(String targetVersion,
-                                                      List<KotlinVersionUpgrade.Measure> expectedMeasures) {
+      List<KotlinVersionUpgrade.Measure> expectedMeasures) {
         var recipe = new KotlinVersionUpgrade(targetVersion, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

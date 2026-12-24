@@ -77,13 +77,13 @@ public class DevCenterResultReducer {
                 RepositoryResult repositoryResult = requireNonNull(repository.getMaterialized());
                 for (Map.Entry<DevCenter.Card, DevCenterMeasure> um : repositoryResult.getUpgradesAndMigrations().entrySet()) {
                     resultsByCard.computeIfAbsent(um.getKey(), k -> new DevCenterResult.ByMeasure())
-                            .getMeasures().merge(um.getValue(), 1, Integer::sum);
+                      .getMeasures().merge(um.getValue(), 1, Integer::sum);
                 }
 
                 if (devCenter.getSecurity() != null) {
                     for (Map.Entry<DevCenterMeasure, Integer> sec : repositoryResult.getSecurityIssues().entrySet()) {
                         resultsByCard.computeIfAbsent(devCenter.getSecurity(), k -> new DevCenterResult.ByMeasure())
-                                .getMeasures().merge(sec.getKey(), sec.getValue(), Integer::sum);
+                          .getMeasures().merge(sec.getKey(), sec.getValue(), Integer::sum);
                     }
                 }
             }
@@ -93,12 +93,12 @@ public class DevCenterResultReducer {
     }
 
     public static DevCenterResultReducer fromDataTables(
-            DevCenter devCenter,
-            Organization<?> root,
-            @Nullable Reader upgradesAndMigrationsCsv,
-            @Nullable Reader securityIssuesCsv) {
+      DevCenter devCenter,
+      Organization<?> root,
+      @Nullable Reader upgradesAndMigrationsCsv,
+      @Nullable Reader securityIssuesCsv) {
         assert upgradesAndMigrationsCsv != null || securityIssuesCsv != null :
-                "At least one of upgradesAndMigrationsCsv or securityIssuesCsv must be provided";
+          "At least one of upgradesAndMigrationsCsv or securityIssuesCsv must be provided";
 
         Organization<RepositoryResult> results = root.rematerialize((org, repo) -> new RepositoryResult());
         Map<RepositoryId, List<Organization<RepositoryResult>>> repositoryMap = repositoryMap(results, new HashMap<>());
@@ -123,8 +123,8 @@ public class DevCenterResultReducer {
      * @return A map of repository IDs to lists of organizations that contain them.
      */
     static Map<RepositoryId, List<Organization<RepositoryResult>>> repositoryMap(
-            Organization<RepositoryResult> org,
-            Map<RepositoryId, List<Organization<RepositoryResult>>> map) {
+      Organization<RepositoryResult> org,
+      Map<RepositoryId, List<Organization<RepositoryResult>>> map) {
         for (RepositorySpec<RepositoryResult> r : org.getRepositories()) {
             map.computeIfAbsent(r.getId(), k -> new ArrayList<>()).add(org);
         }

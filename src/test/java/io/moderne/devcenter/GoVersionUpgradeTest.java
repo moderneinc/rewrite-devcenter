@@ -36,9 +36,9 @@ class GoVersionUpgradeTest implements RewriteTest {
 
     private static GoResolutionResult goMarker(String goVersion) {
         return new GoResolutionResult(
-                UUID.randomUUID(), "github.com/test/project", goVersion, null, ".",
-                List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
-                ResolutionStatus.RESOLVED, List.of(), null
+          UUID.randomUUID(), "github.com/test/project", goVersion, null, ".",
+          List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
+          ResolutionStatus.RESOLVED, List.of(), null
         );
     }
 
@@ -59,8 +59,8 @@ class GoVersionUpgradeTest implements RewriteTest {
     @MethodSource("goVersions")
     @ParameterizedTest
     void detectsGoVersion(int targetMinor, String goVersion,
-                          String expectedVersion,
-                          GoVersionUpgrade.Measure measure) {
+      String expectedVersion,
+      GoVersionUpgrade.Measure measure) {
         var recipe = new GoVersionUpgrade(targetMinor, null);
         rewriteRun(
           spec -> spec
@@ -101,8 +101,8 @@ class GoVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetMinor,
-                                                      List<GoVersionUpgrade.Measure> expectedMeasures,
-                                                      int expectedCompletedOrdinal) {
+      List<GoVersionUpgrade.Measure> expectedMeasures,
+      int expectedCompletedOrdinal) {
         var recipe = new GoVersionUpgrade(targetMinor, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

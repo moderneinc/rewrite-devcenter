@@ -405,8 +405,8 @@ final class RubyLineCounter extends RubyVisitor<Counter> {
             Space end = heredoc.getEnd();
             int n = newlines(end);
             tail = n > 0 && !openHeredocs.isEmpty() ?
-                    flush(n, endsWithNewline(end)) :
-                    endsWithNewline(end);
+              flush(n, endsWithNewline(end)) :
+              endsWithNewline(end);
         }
         return tail;
     }

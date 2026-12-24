@@ -107,7 +107,7 @@ class UpgradesAndMigrationsReader {
                                 for (DevCenter.Card card : devCenter.getCards()) {
                                     if (card.getName().equals(cardName)) {
                                         result.getUpgradesAndMigrations().put(card,
-                                                card.getMeasures().get(ordinal));
+                                          card.getMeasures().get(ordinal));
                                         continue nextOrg;
                                     }
                                 }

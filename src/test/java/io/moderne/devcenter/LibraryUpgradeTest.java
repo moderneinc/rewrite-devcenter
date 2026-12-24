@@ -103,7 +103,7 @@ class LibraryUpgradeTest implements RewriteTest {
     }
 
     private static ResolvedDependency dependency(String groupId, String artifactId, String version,
-                                                 ResolvedDependency... dependencies) {
+      ResolvedDependency... dependencies) {
         return ResolvedDependency.builder()
           .gav(new ResolvedGroupArtifactVersion(null, groupId, artifactId, version, null))
           .requested(Dependency.builder().gav(new GroupArtifactVersion(groupId, artifactId, version)).build())
