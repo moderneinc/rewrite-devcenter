@@ -83,9 +83,9 @@ final class LineCountAssertions {
      * @return the number of comparisons made
      */
     static <T extends SourceFile> int assertParsedCountsMatchSource(Function<String, Optional<SourceFile>> parser,
-                                                                    Class<T> type, ToLongFunction<T> counter,
-                                                                    long seed, int mutationsPerFixture,
-                                                                    String... fixtures) {
+      Class<T> type, ToLongFunction<T> counter,
+      long seed, int mutationsPerFixture,
+      String... fixtures) {
         Random random = new Random(seed);
         int comparisons = 0;
         for (String fixture : fixtures) {
@@ -107,7 +107,7 @@ final class LineCountAssertions {
     }
 
     private static <T extends SourceFile> void assertMatches(SourceFile sourceFile, Class<T> type,
-                                                             ToLongFunction<T> counter, String source) {
+      ToLongFunction<T> counter, String source) {
         String printed = sanitizedPrint(sourceFile);
         long actual;
         if (type.isInstance(sourceFile)) {

@@ -36,16 +36,16 @@ import static java.util.stream.Collectors.toList;
 public class GoVersionUpgrade extends UpgradeMigrationCard {
 
     private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(\\d+)\\.(\\d+)");
+      Pattern.compile("(\\d+)\\.(\\d+)");
 
     @Option(displayName = "Minor version",
-            description = "The minor version of Go (1.x) to upgrade to.",
-            example = "26")
+      description = "The minor version of Go (1.x) to upgrade to.",
+      example = "26")
     int minorVersion;
 
     @Option(example = "org.openrewrite.golang.migration.UpgradeGoTo126", displayName = "Upgrade recipe",
-        description = "The recipe to use to upgrade.",
-        required = false)
+      description = "The recipe to use to upgrade.",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -98,7 +98,7 @@ public class GoVersionUpgrade extends UpgradeMigrationCard {
                                 }
 
                                 upgradesAndMigrations.insertRow(ctx, GoVersionUpgrade.this,
-                                        measure, major + "." + minor);
+                                  measure, major + "." + minor);
                             }
                         }
                     });
@@ -119,8 +119,8 @@ public class GoVersionUpgrade extends UpgradeMigrationCard {
     @Override
     public List<DevCenterMeasure> getMeasures() {
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumMinor < minorVersion)
-                .collect(toList());
+          .filter(measure -> measure.minimumMinor < minorVersion)
+          .collect(toList());
     }
 
     @Override

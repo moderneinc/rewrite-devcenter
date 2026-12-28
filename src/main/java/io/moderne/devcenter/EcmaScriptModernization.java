@@ -40,18 +40,18 @@ public class EcmaScriptModernization extends UpgradeMigrationCard {
     private static final String DECLARATIONS = EcmaScriptModernization.class.getName() + ".declarations";
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            example = "io.moderne.javascript.migrate.es6.ModernizeToES6",
-            required = false)
+      description = "The recipe to use to upgrade.",
+      example = "io.moderne.javascript.migrate.es6.ModernizeToES6",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
     String displayName = "Move to ECMAScript 6";
 
     String description = "Determine how many of a repository's JavaScript and TypeScript variable declarations " +
-                         "still use `var` rather than `let` or `const`. A `var` that can't become `let` without " +
-                         "changing behavior, such as a top-level one in a classic script or an exported or ambient " +
-                         "one, isn't counted. Vendored, bundled and build-output files are skipped.";
+      "still use `var` rather than `let` or `const`. A `var` that can't become `let` without " +
+      "changing behavior, such as a top-level one in a classic script or an exported or ambient " +
+      "one, isn't counted. Vendored, bundled and build-output files are skipped.";
 
     @Override
     public String getInstanceName() {
@@ -64,7 +64,7 @@ public class EcmaScriptModernization extends UpgradeMigrationCard {
             @Override
             public boolean isAcceptable(SourceFile sourceFile, ExecutionContext ctx) {
                 return sourceFile instanceof JS.CompilationUnit &&
-                       !sourceFile.getSourcePath().toString().matches(".*\\.d\\.[mc]?ts");
+                  !sourceFile.getSourcePath().toString().matches(".*\\.d\\.[mc]?ts");
             }
 
             @Override
@@ -72,7 +72,7 @@ public class EcmaScriptModernization extends UpgradeMigrationCard {
                 stopAfterPreVisit();
                 JS.CompilationUnit cu = (JS.CompilationUnit) tree;
                 new DeclarationCounter(JavaScriptModules.isModule(cu))
-                        .visit(cu, ctx.computeMessageIfAbsent(DECLARATIONS, k -> new Declarations()));
+                  .visit(cu, ctx.computeMessageIfAbsent(DECLARATIONS, k -> new Declarations()));
                 return tree;
             }
         });
@@ -174,12 +174,12 @@ public class EcmaScriptModernization extends UpgradeMigrationCard {
             for (Iterator<Object> path = getCursor().getPath(); path.hasNext(); ) {
                 Object value = path.next();
                 if (value instanceof JS.NamespaceDeclaration &&
-                    ((JS.NamespaceDeclaration) value).getModifiers().stream().anyMatch(m -> "declare".equals(m.getKeyword()))) {
+                  ((JS.NamespaceDeclaration) value).getModifiers().stream().anyMatch(m -> "declare".equals(m.getKeyword()))) {
                     return Scope.Ambient;
                 }
                 if (value instanceof J.MethodDeclaration || value instanceof J.Lambda ||
-                    value instanceof JS.ArrowFunction || value instanceof JS.ComputedPropertyMethodDeclaration ||
-                    value instanceof JS.NamespaceDeclaration || (value instanceof J.Block && ((J.Block) value).isStatic())) {
+                  value instanceof JS.ArrowFunction || value instanceof JS.ComputedPropertyMethodDeclaration ||
+                  value instanceof JS.NamespaceDeclaration || (value instanceof J.Block && ((J.Block) value).isStatic())) {
                     scope = Scope.Function;
                 }
             }

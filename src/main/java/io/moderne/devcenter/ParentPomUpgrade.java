@@ -32,30 +32,30 @@ import static org.openrewrite.internal.StringUtils.matchesGlob;
 @EqualsAndHashCode(callSuper = false)
 public class ParentPomUpgrade extends UpgradeMigrationCard {
     @Option(displayName = "Card name",
-            description = "The display name of the DevCenter card",
-            example = "Upgrade internal Parent POM")
+      description = "The display name of the DevCenter card",
+      example = "Upgrade internal Parent POM")
     String cardName;
 
     @Option(displayName = "Group identifier",
-            description = "Group identifier used to match POM parents.",
-            example = "org.springframework.boot")
+      description = "Group identifier used to match POM parents.",
+      example = "org.springframework.boot")
     String groupIdPattern;
 
     @Option(displayName = "Artifact identifier",
-            description = "Artifact identifier used to match POM parents.",
-            example = "spring-boot-parent")
+      description = "Artifact identifier used to match POM parents.",
+      example = "spring-boot-parent")
     String artifactIdPattern;
 
     @Option(displayName = "Target version",
-            description = "The target version of the upgrade. " +
-                          "Specify the version out to the desired patch version.",
-            example = "3.4.5")
+      description = "The target version of the upgrade. " +
+        "Specify the version out to the desired patch version.",
+      example = "3.4.5")
     String version;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            required = false,
-            example = "com.acme.UpgradeInternalParentPom")
+      description = "The recipe to use to upgrade.",
+      required = false,
+      example = "com.acme.UpgradeInternalParentPom")
     @Nullable
     String upgradeRecipe;
 
@@ -80,9 +80,9 @@ public class ParentPomUpgrade extends UpgradeMigrationCard {
                 MavenExecutionContextView.view(ctx).getResolutionResult((SourceFile) tree).ifPresent(mrr -> {
                     Parent parent = mrr.getPom().getRequested().getParent();
                     if (parent != null &&
-                        matchesGlob(parent.getGroupId(), groupIdPattern) &&
-                        matchesGlob(parent.getArtifactId(), artifactIdPattern) &&
-                        parent.getVersion() != null) {
+                      matchesGlob(parent.getGroupId(), groupIdPattern) &&
+                      matchesGlob(parent.getArtifactId(), artifactIdPattern) &&
+                      parent.getVersion() != null) {
                         upgradesAndMigrations.insertRow(ctx, new SemverRowBuilder(cardName, version).getRow(parent.getVersion()));
                     }
                 });

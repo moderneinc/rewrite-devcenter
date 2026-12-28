@@ -49,7 +49,7 @@ class ResolvedDependencyVersionsTest {
         ExecutionContext ctx = new InMemoryExecutionContext();
         SourceFile child = MavenParser.builder().build().parse(ctx,
           "<project><modelVersion>4.0.0</modelVersion><groupId>org.example</groupId>" +
-          "<artifactId>child</artifactId><version>1.0</version></project>")
+            "<artifactId>child</artifactId><version>1.0</version></project>")
           .findFirst().orElseThrow();
         MavenResolutionResult parsed = child.getMarkers().findFirst(MavenResolutionResult.class).orElseThrow();
         MavenResolutionResult before = parsed.withDependencies(Map.of(Scope.Compile,
@@ -217,7 +217,7 @@ class ResolvedDependencyVersionsTest {
     }
 
     private static ResolvedDependency dependency(String groupId, String artifactId, String version,
-                                                 List<ResolvedDependency> dependencies) {
+      List<ResolvedDependency> dependencies) {
         return ResolvedDependency.builder()
           .gav(new ResolvedGroupArtifactVersion(null, groupId, artifactId, version, null))
           .requested(Dependency.builder().gav(new GroupArtifactVersion(groupId, artifactId, version)).build())

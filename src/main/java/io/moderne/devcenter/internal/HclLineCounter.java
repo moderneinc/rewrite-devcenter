@@ -200,7 +200,7 @@ final class HclLineCounter extends HclVisitor<PrintOrderLineCounter> {
     public Hcl visitLegacyIndexAttribute(Hcl.LegacyIndexAttributeAccess legacyIndexAttributeAccess, PrintOrderLineCounter p) {
         prefix(legacyIndexAttributeAccess, p);
         visitRightPadded(legacyIndexAttributeAccess.getPadding().getBase(),
-                HclRightPadded.Location.LEGACY_INDEX_ATTRIBUTE_ACCESS_BASE, p);
+          HclRightPadded.Location.LEGACY_INDEX_ATTRIBUTE_ACCESS_BASE, p);
         p.syntax();
         visitLiteral(legacyIndexAttributeAccess.getIndex(), p);
         return legacyIndexAttributeAccess;
@@ -307,7 +307,7 @@ final class HclLineCounter extends HclVisitor<PrintOrderLineCounter> {
 
     // Delimits its elements with the syntax around them, and with commas when the printer does
     private void container(@Nullable HclContainer<? extends Hcl> container, HclContainer.Location loc, boolean commas,
-                           PrintOrderLineCounter p) {
+      PrintOrderLineCounter p) {
         if (container == null) {
             return;
         }

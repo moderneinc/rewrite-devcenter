@@ -54,7 +54,7 @@ public final class JavaScriptModules {
 
     private static boolean isEsModuleStatement(Statement statement) {
         if (statement instanceof JS.Import || statement instanceof JS.ExportDeclaration ||
-            statement instanceof JS.ExportAssignment) {
+          statement instanceof JS.ExportAssignment) {
             return true;
         }
         for (J.Modifier modifier : modifiersOf(statement)) {
@@ -138,20 +138,20 @@ public final class JavaScriptModules {
             }
             List<Expression> arguments = method.getArguments();
             return arguments.size() == 1 && arguments.get(0) instanceof J.Literal &&
-                   ((J.Literal) arguments.get(0)).getValue() instanceof String;
+              ((J.Literal) arguments.get(0)).getValue() instanceof String;
         }
 
         private static boolean isExportsTarget(Expression variable) {
             Expression node = variable;
             while (node instanceof J.FieldAccess || node instanceof J.ArrayAccess) {
                 Expression target = node instanceof J.FieldAccess ?
-                        ((J.FieldAccess) node).getTarget() :
-                        ((J.ArrayAccess) node).getIndexed();
+                  ((J.FieldAccess) node).getTarget() :
+                  ((J.ArrayAccess) node).getIndexed();
                 if (target instanceof J.Identifier) {
                     String name = ((J.Identifier) target).getSimpleName();
                     if ("exports".equals(name) ||
-                        ("module".equals(name) && node instanceof J.FieldAccess &&
-                         "exports".equals(((J.FieldAccess) node).getSimpleName()))) {
+                      ("module".equals(name) && node instanceof J.FieldAccess &&
+                        "exports".equals(((J.FieldAccess) node).getSimpleName()))) {
                         return true;
                     }
                 }

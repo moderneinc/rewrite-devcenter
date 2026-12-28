@@ -366,8 +366,8 @@ final class ProtoLineCounter extends ProtoVisitor<PrintOrderLineCounter> {
 
     private static boolean endsWithSemicolon(Proto s) {
         return s instanceof Proto.Empty || s instanceof Proto.Extensions || s instanceof Proto.Field ||
-               s instanceof Proto.Import || s instanceof Proto.MapField || s instanceof Proto.EnumField ||
-               s instanceof Proto.OptionDeclaration || s instanceof Proto.Package || s instanceof Proto.Reserved ||
-               s instanceof Proto.Rpc && ((Proto.Rpc) s).getBody() == null || s instanceof Proto.Syntax;
+          s instanceof Proto.Import || s instanceof Proto.MapField || s instanceof Proto.EnumField ||
+          s instanceof Proto.OptionDeclaration || s instanceof Proto.Package || s instanceof Proto.Reserved ||
+          s instanceof Proto.Rpc && ((Proto.Rpc) s).getBody() == null || s instanceof Proto.Syntax;
     }
 }

@@ -27,8 +27,8 @@ public class DevCenterValidationException extends Exception {
 
     public DevCenterValidationException(List<String> validationErrors) {
         super("DevCenter validation failed:\n" + validationErrors.stream()
-                .map(error -> " - " + error)
-                .collect(joining("\n")));
+          .map(error -> " - " + error)
+          .collect(joining("\n")));
         this.validationErrors = validationErrors;
     }
 }

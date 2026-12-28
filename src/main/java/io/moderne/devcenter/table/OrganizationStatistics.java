@@ -24,14 +24,14 @@ public class OrganizationStatistics extends DataTable<OrganizationStatistics.Row
 
     public OrganizationStatistics(Recipe recipe) {
         super(recipe, "Organization statistics",
-                "Per-repository statistics aggregated at the organization level.");
+          "Per-repository statistics aggregated at the organization level.");
     }
 
     @Value
     public static class Row {
         @Column(
-                displayName = "Line count",
-                description = "The number of lines of code in this repository."
+          displayName = "Line count",
+          description = "The number of lines of code in this repository."
         )
         long lineCount;
     }

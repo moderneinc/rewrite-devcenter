@@ -31,9 +31,9 @@ public class ReportAsSecurityIssues extends Recipe {
     private final transient SecurityIssues securityIssues = new SecurityIssues(this);
 
     @Option(displayName = "Fix recipe",
-            description = "The recipe to use to fix these issues.",
-            example = "org.openrewrite.java.security.OwaspTopTen",
-            required = false)
+      description = "The recipe to use to fix these issues.",
+      example = "org.openrewrite.java.security.OwaspTopTen",
+      required = false)
     @Nullable
     String fixRecipe;
 
@@ -45,7 +45,7 @@ public class ReportAsSecurityIssues extends Recipe {
     }
 
     String description = "Look for results produced by recipes in the same recipe list that this recipe is part of, " +
-               "and report them as security issues in DevCenter.";
+      "and report them as security issues in DevCenter.";
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
@@ -65,7 +65,7 @@ public class ReportAsSecurityIssues extends Recipe {
                                     for (int j = 0; j < recipeList.size(); j++) {
                                         if (recipeList.get(j).getName().equals(measure.getName())) {
                                             securityIssues.insertRow(ctx, new SecurityIssues.Row(
-                                                    j, measure.getInstanceName()));
+                                              j, measure.getInstanceName()));
                                             continue nextChange;
                                         }
                                     }

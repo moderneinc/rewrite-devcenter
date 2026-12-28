@@ -38,9 +38,9 @@ class NodeVersionUpgradeTest implements RewriteTest {
 
     private static NodeResolutionResult nodeMarker(String nodeConstraint) {
         return new NodeResolutionResult(
-                UUID.randomUUID(), "test-project", "1.0.0", null, ".",
-                null, List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
-                null, Map.of("node", nodeConstraint), null
+          UUID.randomUUID(), "test-project", "1.0.0", null, ".",
+          null, List.of(), List.of(), List.of(), List.of(), List.of(), List.of(),
+          null, Map.of("node", nodeConstraint), null
         );
     }
 
@@ -93,8 +93,8 @@ class NodeVersionUpgradeTest implements RewriteTest {
     @MethodSource("nodeVersions")
     @ParameterizedTest
     void detectsNodeVersion(int targetMajor, String nodeConstraint,
-                            int expectedVersion,
-                            NodeVersionUpgrade.Measure measure) {
+      int expectedVersion,
+      NodeVersionUpgrade.Measure measure) {
         var recipe = new NodeVersionUpgrade(targetMajor, null);
         rewriteRun(
           spec -> spec
@@ -156,8 +156,8 @@ class NodeVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetMajor,
-                                                      List<NodeVersionUpgrade.Measure> expectedMeasures,
-                                                      int expectedCompletedOrdinal) {
+      List<NodeVersionUpgrade.Measure> expectedMeasures,
+      int expectedCompletedOrdinal) {
         var recipe = new NodeVersionUpgrade(targetMajor, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

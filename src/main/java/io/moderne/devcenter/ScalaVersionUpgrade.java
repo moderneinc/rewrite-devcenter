@@ -36,13 +36,13 @@ import static java.util.stream.Collectors.toList;
 public class ScalaVersionUpgrade extends UpgradeMigrationCard {
 
     @Option(displayName = "Major version",
-            description = "The major version of Scala to upgrade to.",
-            example = "3")
+      description = "The major version of Scala to upgrade to.",
+      example = "3")
     int majorVersion;
 
     @Option(example = "org.openrewrite.scala.migrate.UpgradeScala_2_12", displayName = "Upgrade recipe",
-        description = "The recipe to use to upgrade.",
-        required = false)
+      description = "The recipe to use to upgrade.",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -118,8 +118,8 @@ public class ScalaVersionUpgrade extends UpgradeMigrationCard {
     @Override
     public List<DevCenterMeasure> getMeasures() {
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumMajorVersion < majorVersion)
-                .collect(toList());
+          .filter(measure -> measure.minimumMajorVersion < majorVersion)
+          .collect(toList());
     }
 
     @Override

@@ -29,14 +29,14 @@ public class SecurityIssues extends DataTable<SecurityIssues.Row> {
     @Value
     public static class Row {
         @Column(
-                displayName = "Ordinal",
-                description = "The ordinal position of this issue relative to other issues."
+          displayName = "Ordinal",
+          description = "The ordinal position of this issue relative to other issues."
         )
         int ordinal;
 
         @Column(
-                displayName = "Issue name",
-                description = "The name of the security issue."
+          displayName = "Issue name",
+          description = "The name of the security issue."
         )
         String issueName;
     }

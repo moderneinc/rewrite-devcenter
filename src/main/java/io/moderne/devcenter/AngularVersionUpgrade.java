@@ -39,17 +39,17 @@ public class AngularVersionUpgrade extends UpgradeMigrationCard {
 
     private static final String ANGULAR_CORE = "@angular/core";
     private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(?:>=|[~^]|>)?\\s*v?(\\d+)");
+      Pattern.compile("(?:>=|[~^]|>)?\\s*v?(\\d+)");
 
     @Option(displayName = "Major version",
-            description = "The major version of Angular to upgrade to.",
-            example = "21")
+      description = "The major version of Angular to upgrade to.",
+      example = "21")
     int majorVersion;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            example = "org.openrewrite.codemods.migrate.angular.ApplyAngularCLI",
-            required = false)
+      description = "The recipe to use to upgrade.",
+      example = "org.openrewrite.codemods.migrate.angular.ApplyAngularCLI",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -74,7 +74,7 @@ public class AngularVersionUpgrade extends UpgradeMigrationCard {
                             return;
                         }
                         upgradesAndMigrations.insertRow(ctx, AngularVersionUpgrade.this,
-                                bucketFor(actualVersion, majorVersion), String.valueOf(actualVersion));
+                          bucketFor(actualVersion, majorVersion), String.valueOf(actualVersion));
                     });
                 }
                 return tree;
@@ -140,8 +140,8 @@ public class AngularVersionUpgrade extends UpgradeMigrationCard {
     public List<DevCenterMeasure> getMeasures() {
         int maxPossibleLag = majorVersion - 1;
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumLag <= maxPossibleLag)
-                .collect(toList());
+          .filter(measure -> measure.minimumLag <= maxPossibleLag)
+          .collect(toList());
     }
 
     @Override
@@ -153,15 +153,15 @@ public class AngularVersionUpgrade extends UpgradeMigrationCard {
     @RequiredArgsConstructor
     public enum Measure implements DevCenterMeasure {
         Lag10PlusMajors("10+ major versions behind",
-                "Repository is 10 or more major versions behind the target.", 10),
+      "Repository is 10 or more major versions behind the target.", 10),
         Lag5to9Majors("5-9 major versions behind",
-                "Repository is between 5 and 9 major versions behind the target.", 5),
+          "Repository is between 5 and 9 major versions behind the target.", 5),
         Lag2to4Majors("2-4 major versions behind",
-                "Repository is between 2 and 4 major versions behind the target.", 2),
+          "Repository is between 2 and 4 major versions behind the target.", 2),
         Lag1Major("1 major version behind",
-                "Repository is one major version behind the target.", 1),
+          "Repository is one major version behind the target.", 1),
         Completed("Completed",
-                "The upgrade to the desired Angular version is already complete.", 0);
+          "The upgrade to the desired Angular version is already complete.", 0);
 
         private final @Language("markdown") String name;
         private final @Language("markdown") String description;

@@ -29,24 +29,24 @@ import java.util.List;
 public class BuildToolCard extends UpgradeMigrationCard {
 
     @Option(displayName = "Card name",
-            description = "The display name of the DevCenter card.",
-            example = "Upgrade to Gradle 9")
+      description = "The display name of the DevCenter card.",
+      example = "Upgrade to Gradle 9")
     String cardName;
 
     @Option(displayName = "Build tool",
-            description = "The build tool to track.",
-            valid = {"Gradle", "Maven", "Bazel", "ModerneCli"})
+      description = "The build tool to track.",
+      valid = {"Gradle", "Maven", "Bazel", "ModerneCli"})
     String buildTool;
 
     @Option(displayName = "Target version",
-            description = "The target version of the build tool. Specify the version out to the desired patch version.",
-            example = "9.0.0")
+      description = "The target version of the build tool. Specify the version out to the desired patch version.",
+      example = "9.0.0")
     String targetVersion;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade the build tool.",
-            example = "org.openrewrite.gradle.migrate.MigrateToGradle9",
-            required = false)
+      description = "The recipe to use to upgrade the build tool.",
+      example = "org.openrewrite.gradle.migrate.MigrateToGradle9",
+      required = false)
     @Nullable
     String upgradeRecipe;
 

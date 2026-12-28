@@ -46,7 +46,7 @@ public class Bucket {
 
     @JsonCreator
     public Bucket(@JsonProperty("name") String name,
-                  @JsonProperty("moreThan") Number moreThan) {
+      @JsonProperty("moreThan") Number moreThan) {
         this.name = name;
         this.moreThan = moreThan;
     }

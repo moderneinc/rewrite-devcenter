@@ -43,11 +43,11 @@ class UpgradeMigrationCardGroupTest {
         DataTableExecutionContextView.view(ctx).setDataTableStore(store);
 
         javaCard.upgradesAndMigrations.insertRow(ctx, new UpgradesAndMigrations.Row(
-                "Move to Java 25", 0, "Java 8+", "8"));
+          "Move to Java 25", 0, "Java 8+", "8"));
         junitCard.upgradesAndMigrations.insertRow(ctx, new UpgradesAndMigrations.Row(
-                "Move to JUnit 6", 0, "JUnit 4", "4.13"));
+          "Move to JUnit 6", 0, "JUnit 4", "4.13"));
         gradleCard.upgradesAndMigrations.insertRow(ctx, new UpgradesAndMigrations.Row(
-                "Upgrade to Gradle 9", 0, "Major", "8.5.0"));
+          "Upgrade to Gradle 9", 0, "Major", "8.5.0"));
         javaCard.upgradesAndMigrations.flushBestRow(ctx, "Move to Java 25");
         junitCard.upgradesAndMigrations.flushBestRow(ctx, "Move to JUnit 6");
         gradleCard.upgradesAndMigrations.flushBestRow(ctx, "Upgrade to Gradle 9");

@@ -49,43 +49,43 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class BucketedMetricCard extends UpgradeMigrationCard {
 
     @Option(displayName = "Input data table",
-            description = "The fully qualified class name of the data table to read rows from. " +
-                          "This data table is expected to be populated by another recipe earlier in the same recipe list.",
-            example = "io.moderne.organizations.table.ClassCohesion")
+      description = "The fully qualified class name of the data table to read rows from. " +
+        "This data table is expected to be populated by another recipe earlier in the same recipe list.",
+      example = "io.moderne.organizations.table.ClassCohesion")
     String inputDataTable;
 
     @Option(displayName = "Card name",
-            description = "The display name of this DevCenter card.",
-            example = "Class cohesion (LCOM4)")
+      description = "The display name of this DevCenter card.",
+      example = "Class cohesion (LCOM4)")
     String cardName;
 
     @Option(displayName = "Column",
-            description = "The numeric column of the input data table to feed into the aggregation function.",
-            example = "lcom4")
+      description = "The numeric column of the input data table to feed into the aggregation function.",
+      example = "lcom4")
     String column;
 
     @Option(displayName = "Aggregation",
-            description = "How to reduce the column's values across all rows in the repository to a " +
-                          "single representative value before bucketing. `MIN`, `MAX`, `SUM`, and " +
-                          "`AVERAGE` operate on numeric values of the column. `COUNT` returns the " +
-                          "number of rows the upstream data table emitted for this repository, " +
-                          "regardless of column value. `UNIQUE` returns the number of distinct " +
-                          "non-null values of the column. Matching is case-insensitive.",
-            valid = {"MIN", "MAX", "SUM", "AVERAGE", "COUNT", "UNIQUE"},
-            example = "AVERAGE")
+      description = "How to reduce the column's values across all rows in the repository to a " +
+        "single representative value before bucketing. `MIN`, `MAX`, `SUM`, and " +
+        "`AVERAGE` operate on numeric values of the column. `COUNT` returns the " +
+        "number of rows the upstream data table emitted for this repository, " +
+        "regardless of column value. `UNIQUE` returns the number of distinct " +
+        "non-null values of the column. Matching is case-insensitive.",
+      valid = {"MIN", "MAX", "SUM", "AVERAGE", "COUNT", "UNIQUE"},
+      example = "AVERAGE")
     AggregationFunction aggregation;
 
     @Option(displayName = "Buckets",
-            description = "Ordered list of buckets. Each bucket has a `name` and an inclusive lower " +
-                          "bound `moreThan` — a value is considered to fall into the bucket when " +
-                          "`value >= moreThan`. When multiple buckets apply, the one with the largest " +
-                          "`moreThan` wins. The list order defines the DevCenter measure ordinal: the " +
-                          "first bucket maps to ordinal `0`, the last to ordinal `size - 1`. This lets " +
-                          "callers control which end of the scale the visualization renders as " +
-                          "\"worst\" (lowest ordinal) versus \"best\" (highest ordinal).",
-            example = "[{\"name\": \"LOW\", \"moreThan\": 10}, " +
-                      "{\"name\": \"MEDIUM\", \"moreThan\": 3}, " +
-                      "{\"name\": \"HIGH\", \"moreThan\": 0}]")
+      description = "Ordered list of buckets. Each bucket has a `name` and an inclusive lower " +
+        "bound `moreThan` — a value is considered to fall into the bucket when " +
+        "`value >= moreThan`. When multiple buckets apply, the one with the largest " +
+        "`moreThan` wins. The list order defines the DevCenter measure ordinal: the " +
+        "first bucket maps to ordinal `0`, the last to ordinal `size - 1`. This lets " +
+        "callers control which end of the scale the visualization renders as " +
+        "\"worst\" (lowest ordinal) versus \"best\" (highest ordinal).",
+      example = "[{\"name\": \"LOW\", \"moreThan\": 10}, " +
+        "{\"name\": \"MEDIUM\", \"moreThan\": 3}, " +
+        "{\"name\": \"HIGH\", \"moreThan\": 0}]")
     Bucket[] buckets;
 
     String displayName = "DevCenter card from a data table column";
@@ -96,7 +96,7 @@ public class BucketedMetricCard extends UpgradeMigrationCard {
     }
 
     String description = "Read rows from a previously emitted data table, aggregate a numeric column across " +
-            "all rows for this repository, and bucket the result into ordinal DevCenter measures.";
+      "all rows for this repository, and bucket the result into ordinal DevCenter measures.";
 
     @Override
     public boolean causesAnotherCycle() {
@@ -139,8 +139,8 @@ public class BucketedMetricCard extends UpgradeMigrationCard {
                     return tree;
                 }
                 AtomicBoolean inserted = ctx.computeMessageIfAbsent(
-                        BucketedMetricCard.class.getName() + ".inserted." + cardName,
-                        k -> new AtomicBoolean(false));
+                  BucketedMetricCard.class.getName() + ".inserted." + cardName,
+                  k -> new AtomicBoolean(false));
                 if (!inserted.compareAndSet(false, true)) {
                     return tree;
                 }
@@ -156,7 +156,7 @@ public class BucketedMetricCard extends UpgradeMigrationCard {
                 }
                 int ordinal = indexOf(bucket);
                 upgradesAndMigrations.insertRow(ctx, BucketedMetricCard.this,
-                        new BucketMeasure(bucket.getName(), ordinal), null);
+                  new BucketMeasure(bucket.getName(), ordinal), null);
                 return tree;
             }
         };
@@ -188,7 +188,7 @@ public class BucketedMetricCard extends UpgradeMigrationCard {
             Column annotation = field.getAnnotation(Column.class);
             String displayName = annotation == null ? null : annotation.displayName();
             if (!column.equalsIgnoreCase(field.getName()) &&
-                (displayName == null || !column.equalsIgnoreCase(displayName))) {
+              (displayName == null || !column.equalsIgnoreCase(displayName))) {
                 continue;
             }
             try {

@@ -44,7 +44,7 @@ class GroovyVersionUpgradeTest implements RewriteTest {
     @MethodSource("groovyVersions")
     @ParameterizedTest
     void detectsGroovyVersion(int targetVersion, String groupId, String currentVersion,
-                              GroovyVersionUpgrade.Measure measure) {
+      GroovyVersionUpgrade.Measure measure) {
         var recipe = new GroovyVersionUpgrade(targetVersion, null);
         rewriteRun(
           spec -> spec
@@ -86,7 +86,7 @@ class GroovyVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetVersion,
-                                                      List<GroovyVersionUpgrade.Measure> expectedMeasures) {
+      List<GroovyVersionUpgrade.Measure> expectedMeasures) {
         var recipe = new GroovyVersionUpgrade(targetVersion, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

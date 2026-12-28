@@ -24,7 +24,7 @@ import java.util.List;
 
 public abstract class UpgradeMigrationCard extends Recipe {
     protected transient UpgradesAndMigrations upgradesAndMigrations = new UpgradesAndMigrations(this)
-            .withGroup(UpgradesAndMigrations.GROUP);
+      .withGroup(UpgradesAndMigrations.GROUP);
 
     public abstract List<DevCenterMeasure> getMeasures();
 

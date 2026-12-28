@@ -43,9 +43,9 @@ public class JUnitJupiterUpgrade extends UpgradeMigrationCard {
     private static final String JUPITER_6_BY_SOURCE_SET = JUnitJupiterUpgrade.class.getName() + ".jupiter6BySourceSet";
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            example = "org.openrewrite.java.testing.junit5.JUnit4to5Migration",
-            required = false)
+      description = "The recipe to use to upgrade.",
+      example = "org.openrewrite.java.testing.junit5.JUnit4to5Migration",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -67,8 +67,8 @@ public class JUnitJupiterUpgrade extends UpgradeMigrationCard {
             public boolean isAcceptable(SourceFile sourceFile, ExecutionContext ctx) {
                 // Adapting a Java visitor to these languages is costly, and their tests can't use JUnit
                 return sourceFile instanceof JavaSourceFile &&
-                       !(sourceFile instanceof JS.CompilationUnit || sourceFile instanceof Py.CompilationUnit ||
-                         sourceFile instanceof Cs.CompilationUnit || sourceFile instanceof Go.CompilationUnit);
+                  !(sourceFile instanceof JS.CompilationUnit || sourceFile instanceof Py.CompilationUnit ||
+                    sourceFile instanceof Cs.CompilationUnit || sourceFile instanceof Go.CompilationUnit);
             }
 
             @Override
@@ -146,7 +146,7 @@ public class JUnitJupiterUpgrade extends UpgradeMigrationCard {
         // Every file of a source set shares its classpath, so scan its GAVs once per run
         Map<UUID, Boolean> jupiter6BySourceSet = ctx.computeMessageIfAbsent(JUPITER_6_BY_SOURCE_SET, k -> new ConcurrentHashMap<>());
         return jupiter6BySourceSet.computeIfAbsent(sourceSet.get().getId(), id -> sourceSet.get().getGavToTypes().keySet().stream()
-                .anyMatch(gav -> gav.startsWith("org.junit.jupiter:junit-jupiter-api:6")));
+          .anyMatch(gav -> gav.startsWith("org.junit.jupiter:junit-jupiter-api:6")));
     }
 
     @Override
@@ -157,8 +157,8 @@ public class JUnitJupiterUpgrade extends UpgradeMigrationCard {
     @Override
     public String getFixRecipeId() {
         return upgradeRecipe == null ?
-                "org.openrewrite.java.testing.junit6.JUnit5to6Migration" :
-                upgradeRecipe;
+          "org.openrewrite.java.testing.junit6.JUnit5to6Migration" :
+          upgradeRecipe;
     }
 
     @RequiredArgsConstructor

@@ -394,9 +394,9 @@ class DevCenterTest implements RewriteTest {
 
     private static List<NamedCsvRecord> readCsvRows(Path csv) throws IOException {
         try (var reader = CsvReader.builder()
-                .commentCharacter('#')
-                .commentStrategy(CommentStrategy.SKIP)
-                .ofNamedCsvRecord(csv)) {
+               .commentCharacter('#')
+               .commentStrategy(CommentStrategy.SKIP)
+               .ofNamedCsvRecord(csv)) {
             return reader.stream().toList();
         }
     }

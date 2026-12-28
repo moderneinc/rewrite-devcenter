@@ -44,7 +44,7 @@ class ScalaVersionUpgradeTest implements RewriteTest {
     @MethodSource("scalaVersions")
     @ParameterizedTest
     void detectsScalaVersion(int targetVersion, String groupId, String artifactId,
-                             String currentVersion, ScalaVersionUpgrade.Measure measure) {
+      String currentVersion, ScalaVersionUpgrade.Measure measure) {
         var recipe = new ScalaVersionUpgrade(targetVersion, null);
         rewriteRun(
           spec -> spec
@@ -84,7 +84,7 @@ class ScalaVersionUpgradeTest implements RewriteTest {
     @MethodSource("versionAndMeasures")
     @ParameterizedTest
     void measuresShouldNotIncludeTargetVersionOrAbove(int targetVersion,
-                                                      List<ScalaVersionUpgrade.Measure> expectedMeasures) {
+      List<ScalaVersionUpgrade.Measure> expectedMeasures) {
         var recipe = new ScalaVersionUpgrade(targetVersion, null);
         assertThat(recipe.getMeasures())
           .containsExactlyElementsOf(expectedMeasures);

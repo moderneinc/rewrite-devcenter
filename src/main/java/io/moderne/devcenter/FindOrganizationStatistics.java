@@ -72,9 +72,9 @@ public class FindOrganizationStatistics extends ScanningRecipe<AtomicLong> {
                 stopAfterPreVisit();
                 // Quarks, binaries and recipe-generated remote files have no source text
                 if (tree instanceof SourceFile && !(tree instanceof Quark) && !(tree instanceof Binary) &&
-                    !(tree instanceof Remote) && !LineCounters.supports((SourceFile) tree)) {
+                  !(tree instanceof Remote) && !LineCounters.supports((SourceFile) tree)) {
                     return Markup.markup(tree, new Markup.Warn(Tree.randomId(),
-                            "No line counter for " + tree.getClass().getName() + "; lines not counted", null));
+                      "No line counter for " + tree.getClass().getName() + "; lines not counted", null));
                 }
                 return tree;
             }

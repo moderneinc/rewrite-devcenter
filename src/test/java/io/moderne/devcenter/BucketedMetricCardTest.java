@@ -199,15 +199,15 @@ class BucketedMetricCardTest implements RewriteTest {
     @Test
     void measuresFollowListOrder() {
         var card = new BucketedMetricCard(
-                LCOM_TABLE_FQN,
-                "Class cohesion",
-                "lcom4",
-                AggregationFunction.AVERAGE,
-                new Bucket[]{
-                        new Bucket("LOW", 10),
-                        new Bucket("MEDIUM", 3),
-                        new Bucket("HIGH", 0)
-                });
+          LCOM_TABLE_FQN,
+          "Class cohesion",
+          "lcom4",
+          AggregationFunction.AVERAGE,
+          new Bucket[]{
+            new Bucket("LOW", 10),
+            new Bucket("MEDIUM", 3),
+            new Bucket("HIGH", 0)
+          });
 
         assertThat(card.getMeasures())
           .extracting(DevCenterMeasure::getName, DevCenterMeasure::ordinal)
@@ -237,8 +237,8 @@ class BucketedMetricCardTest implements RewriteTest {
         transient LcomTable lcom = new LcomTable(this);
 
         @Option(displayName = "Values",
-                description = "Values to emit into the LCOM table.",
-                example = "[2.0, 4.0, 6.0]")
+          description = "Values to emit into the LCOM table.",
+          example = "[2.0, 4.0, 6.0]")
         List<Double> values;
 
         String displayName = "Emit LCOM rows";

@@ -37,7 +37,7 @@ final class PackageMarkers {
     }
 
     static NodeResolutionResult npm(List<NodeResolutionResult.Dependency> dependencies,
-                                    List<NodeResolutionResult.Dependency> devDependencies) {
+      List<NodeResolutionResult.Dependency> devDependencies) {
         return new NodeResolutionResult(
           UUID.randomUUID(), "test-project", "1.0.0", null, ".",
           null, dependencies, devDependencies, List.of(), List.of(), List.of(), List.of(),
@@ -51,7 +51,7 @@ final class PackageMarkers {
     }
 
     static PythonResolutionResult pypi(List<PythonResolutionResult.Dependency> dependencies,
-                                       PythonResolutionResult.ResolvedDependency... resolved) {
+      PythonResolutionResult.ResolvedDependency... resolved) {
         return new PythonResolutionResult(
           UUID.randomUUID(), "test-project", "1.0.0", null, null,
           ".", ">=3.12", null,
@@ -73,7 +73,7 @@ final class PackageMarkers {
     }
 
     static MSBuildProject nuget(List<MSBuildProject.PackageReference> packageReferences,
-                                MSBuildProject.ResolvedPackage... resolved) {
+      MSBuildProject.ResolvedPackage... resolved) {
         return MSBuildProject.builder()
           .id(UUID.randomUUID())
           .targetFrameworks(List.of(MSBuildProject.TargetFramework.builder()

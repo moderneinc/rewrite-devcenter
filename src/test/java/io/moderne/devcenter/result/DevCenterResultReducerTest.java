@@ -119,12 +119,12 @@ class DevCenterResultReducerTest {
 
     private void hasSpringBoot35Results(DevCenterResult result) {
         result.forEach(devCenter.getCard("Move to Spring Boot 4.2"), (measure, count) ->
-            assertThat(count)
-              .describedAs(measure.getName())
-              .isEqualTo((int) switch (measure) {
-                  case SemverMeasure.Minor -> 3;
-                  case SemverMeasure.Completed -> 1;
-                  default -> fail("Unexpected measure");
-              }));
+          assertThat(count)
+            .describedAs(measure.getName())
+            .isEqualTo((int) switch (measure) {
+                case SemverMeasure.Minor -> 3;
+                case SemverMeasure.Completed -> 1;
+                default -> fail("Unexpected measure");
+            }));
     }
 }

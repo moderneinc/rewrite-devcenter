@@ -37,14 +37,14 @@ import static java.util.stream.Collectors.toList;
 @EqualsAndHashCode(callSuper = false)
 public class JavaVersionUpgrade extends UpgradeMigrationCard {
     @Option(displayName = "Major version",
-            description = "The major version of Java to upgrade to.",
-            example = "24")
+      description = "The major version of Java to upgrade to.",
+      example = "24")
     int majorVersion;
 
     @Option(displayName = "Upgrade recipe",
-            description = "The recipe to use to upgrade.",
-            example = "org.openrewrite.java.migrate.UpgradeToJava21",
-            required = false)
+      description = "The recipe to use to upgrade.",
+      example = "org.openrewrite.java.migrate.UpgradeToJava21",
+      required = false)
     @Nullable
     String upgradeRecipe;
 
@@ -84,7 +84,7 @@ public class JavaVersionUpgrade extends UpgradeMigrationCard {
                     }
 
                     upgradesAndMigrations.insertRow(ctx, JavaVersionUpgrade.this,
-                            measure, javaVersion.getSourceCompatibility());
+                      measure, javaVersion.getSourceCompatibility());
                 });
                 return tree;
             }
@@ -94,8 +94,8 @@ public class JavaVersionUpgrade extends UpgradeMigrationCard {
     @Override
     public List<DevCenterMeasure> getMeasures() {
         return Stream.of(Measure.values())
-                .filter(measure -> measure.minimumMajorVersion < majorVersion)
-                .collect(toList());
+          .filter(measure -> measure.minimumMajorVersion < majorVersion)
+          .collect(toList());
     }
 
     @Override
