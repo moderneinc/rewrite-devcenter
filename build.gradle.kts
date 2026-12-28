@@ -21,6 +21,14 @@ configurations.all {
     }
 }
 
+// JSqlParser, which rewrite-prethink brings in, declares Java 11 in its Gradle metadata, and Gradle keeps it off a
+// Java 8 runtime classpath. The classes of this project are still compiled for Java 8.
+configurations.named("runtimeClasspath") {
+    attributes {
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 11)
+    }
+}
+
 val rewriteVersion = rewriteRecipe.rewriteVersion.get()
 dependencies {
     implementation(platform("org.openrewrite:rewrite-bom:${rewriteVersion}"))
