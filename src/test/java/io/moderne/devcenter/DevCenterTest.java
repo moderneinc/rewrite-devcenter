@@ -116,6 +116,13 @@ class DevCenterTest implements RewriteTest {
     }
 
     @Test
+    void apacheMavenCardUsesTheSameRecipeForFixes() {
+        Recipe apacheMavenDevCenter = environment.activateRecipes("io.moderne.devcenter.ApacheMavenDevCenter");
+        assertThat(new DevCenter(apacheMavenDevCenter).getCard("Apache Maven best practices").getFixRecipeId())
+          .isEqualTo("io.moderne.devcenter.ApacheMavenBestPractices");
+    }
+
+    @Test
     void upgradeDoesntRequireFix() throws Exception {
         //language=yaml
         var recipe = """
