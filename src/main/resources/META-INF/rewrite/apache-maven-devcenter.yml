@@ -80,8 +80,8 @@ description: |-
   `Java 8+` → `Java 11+` → `Completed` · fix with [`UpgradeToJava17`](https://codegenomeproject.org/recipes/org.openrewrite.java.migrate.UpgradeToJava17)
 
   **Apache Maven best practices**<br/>
-  POM issue occurrences per check, counted across all repositories.<br/><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyODAnIGhlaWdodD0nOCc+PHJlY3QgeD0nMCcgd2lkdGg9JzI5JyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjMmY0MmZmJy8+PHJlY3QgeD0nMzEnIHdpZHRoPSczMCcgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nIzI3YWE4OCcvPjxyZWN0IHg9JzYzJyB3aWR0aD0nMjknIGhlaWdodD0nOCcgcng9JzInIGZpbGw9JyM5ZDViZTgnLz48cmVjdCB4PSc5NCcgd2lkdGg9JzI5JyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjZWQ0YTVkJy8+PHJlY3QgeD0nMTI1JyB3aWR0aD0nMzAnIGhlaWdodD0nOCcgcng9JzInIGZpbGw9JyM0Y2E3NWEnLz48cmVjdCB4PScxNTcnIHdpZHRoPScyOScgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nI2ZmYjgwMCcvPjxyZWN0IHg9JzE4OCcgd2lkdGg9JzI5JyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjN2ZmZmRlJy8+PHJlY3QgeD0nMjE5JyB3aWR0aD0nMzAnIGhlaWdodD0nOCcgcng9JzInIGZpbGw9JyNjMjgyZDUnLz48cmVjdCB4PScyNTEnIHdpZHRoPScyOScgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nI2YwYjRhYycvPjwvc3ZnPg==" alt="9 categories" /><br/>
-  `Add explicit groupId to Maven plugins` · `Add explicit plugin versions` · `Drop prefixless expressions in POM` · `Order POM elements` · `Remove duplicate Maven dependencies` · `Remove redundant explicit dependency and plugin versions` · `Remove redundant properties` · `Migrate to maven-dependency-plugin goal resolve-sources` · `Update SCM with Git origin` · fix with [`BestPractices`](https://codegenomeproject.org/recipes/org.openrewrite.maven.BestPractices)
+  POM issue occurrences per check, counted across all repositories.<br/><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyODAnIGhlaWdodD0nOCc+PHJlY3QgeD0nMCcgeT0nMCcgd2lkdGg9JzM0JyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjMmY0MmZmJy8+PHJlY3QgeD0nMzYnIHk9JzAnIHdpZHRoPSczNCcgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nIzI3YWE4OCcvPjxyZWN0IHg9JzcyJyB5PScwJyB3aWR0aD0nMzMnIGhlaWdodD0nOCcgcng9JzInIGZpbGw9JyM5ZDViZTgnLz48cmVjdCB4PScxMDcnIHk9JzAnIHdpZHRoPSczMycgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nI2VkNGE1ZCcvPjxyZWN0IHg9JzE0MicgeT0nMCcgd2lkdGg9JzMzJyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjNGNhNzVhJy8+PHJlY3QgeD0nMTc3JyB5PScwJyB3aWR0aD0nMzMnIGhlaWdodD0nOCcgcng9JzInIGZpbGw9JyNmZmI4MDAnLz48cmVjdCB4PScyMTInIHk9JzAnIHdpZHRoPSczMycgaGVpZ2h0PSc4JyByeD0nMicgZmlsbD0nIzdmZmZkZScvPjxyZWN0IHg9JzI0NycgeT0nMCcgd2lkdGg9JzMzJyBoZWlnaHQ9JzgnIHJ4PScyJyBmaWxsPScjYzI4MmQ1Jy8+PC9zdmc+" alt="8 categories" /><br/>
+  `Add explicit groupId to Maven plugins` · `Add explicit plugin versions` · `Drop prefixless expressions in POM` · `Order POM elements` · `Remove duplicate Maven dependencies` · `Remove redundant explicit dependency and plugin versions` · `Remove redundant properties` · `Migrate to maven-dependency-plugin goal resolve-sources` · fix with [`ApacheMavenBestPractices`](https://codegenomeproject.org/recipes/io.moderne.devcenter.ApacheMavenBestPractices)
 
   The DevCenter also counts lines of code per repository and committers active in the last 90 days. See the [DevCenter documentation](https://docs.moderne.io/administrator-documentation/moderne-platform/how-to-guides/recipe-based-devcenter/) to customize.
 recipeList:
@@ -170,8 +170,8 @@ recipeList:
   - org.openrewrite.maven.RemoveRedundantProperties:
       onlyIfValuesMatch: true
   - org.openrewrite.maven.plugin.DependencyPluginGoalResolveSources
-  - org.openrewrite.maven.UpdateScmFromGitOrigin
+  # The checkout origin can be a mirror or fork. Preserve the SCM endpoints used for releases.
   # Changes made by recipes above this one in the recipe list are reported as occurrences
   # in the Security DevCenter card.
   - io.moderne.devcenter.ReportAsSecurityIssues:
-      fixRecipe: org.openrewrite.maven.BestPractices
+      fixRecipe: io.moderne.devcenter.ApacheMavenBestPractices
