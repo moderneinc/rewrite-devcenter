@@ -93,8 +93,11 @@ final class DockerLineCounter extends PrintOrderLineCounter {
             Docker.HeredocForm heredoc = (Docker.HeredocForm) docker;
             text(heredoc.getPreamble());
             docker(heredoc.getDestination());
-            text("\n");
-            all(heredoc.getBodies());
+            List<Docker.HeredocBody> bodies = heredoc.getBodies();
+            if (bodies.isEmpty() || !bodies.get(0).getPrefix().getWhitespace().contains("\n")) {
+                text("\n");
+            }
+            all(bodies);
         } else if (docker instanceof Docker.HeredocBody) {
             Docker.HeredocBody body = (Docker.HeredocBody) docker;
             for (String line : body.getContentLines()) {
